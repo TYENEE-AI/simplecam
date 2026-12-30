@@ -1,0 +1,58 @@
+<main class="setup">
+  <aside class="paper">
+    <div class="paper-head">
+      <span class="caption">FDM &nbsp; / &nbsp; 成型空间</span>
+      <h2 id="space">—</h2>
+      <div id="volume" class="mono"></div>
+    </div>
+    <svg role="img" aria-label="打印空间与留边示意" id="printer" viewBox="0 0 520 440"></svg>
+    <div class="legend"><i></i>可用范围<span>·</span>已扣除四周留边</div>
+    <div class="measures">
+      <div><span>可用尺寸</span><strong id="area"></strong></div>
+      <div><span>壁厚初筛</span><strong id="wall"></strong></div>
+      <div><span>底厚初筛</span><strong id="floor"></strong></div>
+    </div>
+  </aside>
+  <form id="setup" novalidate>
+    <h1>设置打印条件</h1>
+    <p>对照实际打印机和切片预设，确认这次的制造范围。</p>
+    <fieldset>
+      <legend>设备 <small>01</small></legend>
+      <div class="grid">
+        <label>打印机<select id="model"></select></label>
+        <label id="modeField">喷头模式<select id="mode"></select></label>
+        <label id="customField" hidden>设备名<input id="custom" maxlength="96" placeholder="填写实际机型"></label>
+        <div class="wide triple" id="bounds"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>工艺 <small>02</small></legend>
+      <div class="grid">
+        <label>耗材<input id="material" list="materials" maxlength="96" required></label>
+        <datalist id="materials"></datalist>
+        <label>打印板<input id="plate" list="plates" maxlength="96" required></label>
+        <datalist id="plates"><option>Textured PEI</option><option>Smooth PEI</option><option>Cool Plate</option></datalist>
+        <label>喷嘴直径 <small>mm</small><input id="nozzle_mm" type="number" min="0" step="any" list="nozzles" required></label>
+        <datalist id="nozzles"></datalist>
+        <label>层高 <small>mm</small><input id="layer_mm" type="number" min="0" step="any" required></label>
+      </div>
+    </fieldset>
+    <details id="allowances">
+      <summary>留边与装配公差 <span class="flag">未标定</span></summary>
+      <p>单位为 mm。用保守的单侧偏差上限试算，直径按总尺寸计。默认值只作示例，请根据工艺调整。</p>
+      <div class="grid" id="tolerances"></div>
+    </details>
+    <details id="calibration">
+      <summary>如何标定这台设备？</summary>
+      <ol>
+        <li>保存配置。让 Agent 根据当前工艺准备孔销试片、切片与测量工单。</li>
+        <li>用同一设备、耗材批次、板面和预设试打。冷却后按测量页逐组测量、试配，导出读数。</li>
+        <li>把工单和读数交给 Agent，用 <code>calibrate</code> 核验并入库，再重跑匹配的设计。</li>
+      </ol>
+      <p>仅导出配置不会写入实测库。换批次或改工艺后需重新核对。</p>
+    </details>
+    <p id="notes" role="status"></p>
+    <button class="primary" id="save">导出配置 JSON <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></button>
+    <p class="handoff" id="handoff" aria-live="polite">将配置交给 Agent 做设计预检。切片、首件与实装仍需验证。</p>
+  </form>
+</main>

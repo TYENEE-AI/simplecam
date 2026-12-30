@@ -1,0 +1,15 @@
+{
+  "schema":"simplecam.patterns/1",
+  "version":"0.9.0",
+  "patterns":{
+    "integral":{"when":"rigid_continuous","action":"同材固定区共用一件，保留定位与工作面。","verify":["continuity","print_frame","access"]},
+    "connector":{"when":"separate","action":"沿允许接缝分件，用导向肩或键定位，另核机械止退。","verify":["datums","retention","release"]},
+    "snap":{"when":"separate","action":"预留导入、弹臂变形、回弹及解锁空间。","verify":["layer_direction","travel","cycles"]},
+    "screw":{"when":"separate","action":"用定位面承受侧载，预留头部、批头和螺母通道。","verify":["thread","driver","engagement"]},
+    "bayonet":{"when":"separate","action":"预留插入、旋转、止挡和反向释放空间。","verify":["turn","lock","release"]},
+    "adhesive":{"when":"exception_only","action":"隔离需胶接的区域并提交人工复核。","verify":["bond_test","squeeze","approval"]},
+    "relief":{"when":"nonfunctional_roof","action":"在允许的非工作区改用自支撑斜面，保留功能面和承载区。","verify":["section","loads","slice"]},
+    "reorient":{"when":"print_axis","action":"独立选择成形方向，复核孔轴、贴床与层向受力。","verify":["first_layer","critical_feature","strength"]},
+    "clear":{"when":"supported","action":"保留可见的支撑抓取和退出通道。","verify":["removal","slice","first_article"]}
+  }
+}

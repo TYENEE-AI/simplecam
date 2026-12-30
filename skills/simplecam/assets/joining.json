@@ -1,0 +1,313 @@
+{
+  "schema": "simplecam.joining-library/1",
+  "version": "1.0",
+  "units": "mm",
+  "sources": {
+    "ISO273": {
+      "title": "ISO 273:1979 • fine, medium, coarse nominal clearance holes",
+      "url": "https://cdn.standards.iteh.ai/samples/8249/1499a931691544b1935937354a5b8a41/SIST-EN-20273-1996.pdf#page=8"
+    },
+    "coarse": {
+      "title": "Tissenbach • Metric coarse pitch",
+      "url": "https://www.tissenbach.com/en/tools/threads"
+    },
+    "RX": {
+      "title": "ruthex RX • metric thermoplastic inserts • 2022-08-15, p.1",
+      "url": "https://www.igo3d.com/mediafiles/Sonstiges/Ruthex/ruthex_Datenblatt_RX-Serie.pdf#page=1"
+    },
+    "ISO286": {
+      "title": "MLC • ISO 286 reference deviations, H7, g6, h6 • converted from µm to mm",
+      "url": "https://mlc.org.uk/guides/iso-tolerance-fits-chart"
+    }
+  },
+  "threads": {
+    "M2": {
+      "nominal_mm": 2,
+      "pitch_mm": 0.4,
+      "clearance_mm": {
+        "fine": 2.2,
+        "medium": 2.4,
+        "coarse": 2.6
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    },
+    "M2.5": {
+      "nominal_mm": 2.5,
+      "pitch_mm": 0.45,
+      "clearance_mm": {
+        "fine": 2.7,
+        "medium": 2.9,
+        "coarse": 3.1
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    },
+    "M3": {
+      "nominal_mm": 3,
+      "pitch_mm": 0.5,
+      "clearance_mm": {
+        "fine": 3.2,
+        "medium": 3.4,
+        "coarse": 3.6
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    },
+    "M4": {
+      "nominal_mm": 4,
+      "pitch_mm": 0.7,
+      "clearance_mm": {
+        "fine": 4.3,
+        "medium": 4.5,
+        "coarse": 4.8
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    },
+    "M5": {
+      "nominal_mm": 5,
+      "pitch_mm": 0.8,
+      "clearance_mm": {
+        "fine": 5.3,
+        "medium": 5.5,
+        "coarse": 5.8
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    },
+    "M6": {
+      "nominal_mm": 6,
+      "pitch_mm": 1,
+      "clearance_mm": {
+        "fine": 6.4,
+        "medium": 6.6,
+        "coarse": 7
+      },
+      "sources": [
+        "ISO273",
+        "coarse"
+      ]
+    }
+  },
+  "inserts": {
+    "RX-M2x4": {
+      "thread": "M2",
+      "pilot_mm": 3.2,
+      "length_mm": 4,
+      "min_wall_mm": 1.3,
+      "min_depth_mm": 5,
+      "sources": [
+        "RX"
+      ]
+    },
+    "RX-M2.5x5.7": {
+      "thread": "M2.5",
+      "pilot_mm": 4,
+      "length_mm": 5.7,
+      "min_wall_mm": 1.6,
+      "min_depth_mm": 6.7,
+      "sources": [
+        "RX"
+      ]
+    },
+    "RX-M3Sx4.0": {
+      "thread": "M3",
+      "pilot_mm": 4,
+      "length_mm": 4,
+      "min_wall_mm": 1.6,
+      "min_depth_mm": 5,
+      "sources": [
+        "RX"
+      ]
+    },
+    "RX-M3x5.7": {
+      "thread": "M3",
+      "pilot_mm": 4,
+      "length_mm": 5.7,
+      "min_wall_mm": 1.6,
+      "min_depth_mm": 6.7,
+      "sources": [
+        "RX"
+      ]
+    },
+    "RX-M3x5x4": {
+      "thread": "M3",
+      "pilot_mm": 4.4,
+      "length_mm": 4,
+      "min_wall_mm": 1.3,
+      "min_depth_mm": 5,
+      "sources": [
+        "RX"
+      ]
+    },
+    "RX-M4x8.1": {
+      "thread": "M4",
+      "pilot_mm": 5.6,
+      "length_mm": 8.1,
+      "min_wall_mm": 2.1,
+      "min_depth_mm": 9.1,
+      "sources": [
+        "RX"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "over_mm": 1,
+      "through_mm": 3,
+      "H7": [
+        0,
+        0.01
+      ],
+      "g6": [
+        -0.008,
+        -0.002
+      ],
+      "h6": [
+        -0.006,
+        0
+      ],
+      "sources": [
+        "ISO286"
+      ]
+    },
+    {
+      "over_mm": 3,
+      "through_mm": 6,
+      "H7": [
+        0,
+        0.012
+      ],
+      "g6": [
+        -0.012,
+        -0.004
+      ],
+      "h6": [
+        -0.008,
+        0
+      ],
+      "sources": [
+        "ISO286"
+      ]
+    },
+    {
+      "over_mm": 6,
+      "through_mm": 10,
+      "H7": [
+        0,
+        0.015
+      ],
+      "g6": [
+        -0.014,
+        -0.005
+      ],
+      "h6": [
+        -0.009,
+        0
+      ],
+      "sources": [
+        "ISO286"
+      ]
+    },
+    {
+      "over_mm": 10,
+      "through_mm": 18,
+      "H7": [
+        0,
+        0.018
+      ],
+      "g6": [
+        -0.017,
+        -0.006
+      ],
+      "h6": [
+        -0.011,
+        0
+      ],
+      "sources": [
+        "ISO286"
+      ]
+    }
+  ],
+  "priority": [
+    "integral",
+    "snap",
+    "bayonet",
+    "connector",
+    "screw"
+  ],
+  "methods": {
+    "integral": {
+      "title": "一体成型",
+      "requires": [
+        "continuous",
+        "merged_printable",
+        "assembly_access",
+        "preserves_features"
+      ],
+      "next": "合并前核对接触实体、打印朝向、支撑取出和后续装入路径。"
+    },
+    "snap": {
+      "title": "弹性卡接",
+      "requires": [
+        "snap_space",
+        "layer_direction_ok",
+        "entry_access",
+        "springback_verified",
+        "insertion_verified",
+        "retention_verified"
+      ],
+      "next": "核对压缩态与回弹态、导入斜面、分层方向、解锁空间和保持力。"
+    },
+    "bayonet": {
+      "title": "旋转卡口",
+      "requires": [
+        "entry_access",
+        "twist_access",
+        "stop_verified",
+        "retention_verified"
+      ],
+      "next": "核对插入与旋转包络、终点止挡、防回转和解锁路线。"
+    },
+    "connector": {
+      "title": "独立连接件或止口",
+      "requires": [
+        "connector_space",
+        "entry_access",
+        "retention_verified"
+      ],
+      "next": "核对销轴、垫圈或止口的装入顺序、防脱和剩余行程。"
+    },
+    "screw": {
+      "title": "螺纹紧固",
+      "requires": [
+        "driver_access",
+        "seat_access",
+        "thread_match",
+        "engagement_verified"
+      ],
+      "next": "核对批头通道、头部承压面、螺距、夹层、有效啮合与底隙。"
+    },
+    "adhesive": {
+      "title": "胶接",
+      "requires": [
+        "bond_compatible",
+        "bond_access",
+        "cure_access",
+        "bond_test"
+      ],
+      "next": "核对材料兼容、接合面、固化夹持、溢胶边界和代表性试件。须人工确认。"
+    }
+  }
+}

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>制造条件 · SimpleCAM</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102b47;--blue:#154fbb;--faint:#e7effb;--muted:#536980;--line:#d4dfeb;--orange:#a33a14;--paper:#e9f2ff;--font:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:15px/1.6 var(--font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;background:#fff}
+header,main{width:min(1180px,92%);margin:auto}
+header{height:77px;display:flex;align-items:center;gap:10px;color:var(--blue);border-bottom:1px solid var(--line)}
+header strong{font-size:23px;letter-spacing:-.8px;color:var(--ink);line-height:1}
+.section{margin-left:10px;padding-left:19px;color:var(--muted);border-left:1px solid #bfccdc}
+.offline,.legend,.tools,.stepnav{display:flex;gap:9px;align-items:center}
+.offline{margin-left:auto;font-size:13px;color:var(--muted)}
+main{padding:clamp(22px,3vw,48px) 0 58px}
+h1,h2,p,fieldset,legend,dl,dd{padding:0;margin:0}
+h1,h2{letter-spacing:-.03em;line-height:1.28;text-wrap:balance}
+h1{font-size:clamp(28px,2.5vw,36px)}
+h2{font-size:24px}
+p{color:var(--muted);margin-top:8px;line-height:1.7}
+code,.mono{font:13px/1.55 Consolas,"SFMono-Regular",monospace}
+code{color:var(--muted)}
+.caption{font-size:13px;font-weight:650;color:var(--blue);letter-spacing:.05em}
+small{color:var(--muted);font-size:12px;font-weight:400}
+input,button,select{border-radius:6px;font:inherit;color:var(--ink);border:1px solid #bfccdd;background:white;max-width:100%;padding:8px 12px;min-height:43px;min-width:0}
+button,select,summary{cursor:pointer}
+button{font-weight:600;line-height:1.3;transition:background .15s}
+button:disabled,select:disabled{cursor:default;color:#61738b;background:#f3f6fa}
+button:not(:disabled):hover,button[aria-pressed=true]:not(:disabled){background:#e7f0ff;color:#1147a3;border-color:#9eb7df}
+:focus-visible{outline:3px solid #5185dc;outline-offset:3px}
+select,input{display:block;width:100%;font-weight:500;font-size:16px}
+input[type=range]{cursor:pointer;accent-color:var(--blue);padding:0}
+input[aria-invalid=true]{border-color:#bb4c26}
+.primary{background:var(--blue);border-color:transparent;color:white;display:flex;align-items:center;gap:12px;justify-content:center;width:100%;padding:14px 20px}
+.primary:not(:disabled):hover{background:#0c3992;color:white}
+label{font-weight:550;font-size:14px}
+label :is(input,select){margin-top:5px}
+details{border-top:1px solid var(--line)}
+summary{padding:15px 0;display:flex;align-items:center;gap:12px;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font:20px/1 Consolas,monospace;color:var(--muted)}
+details[open]>summary:after{content:"−"}
+details[open]{padding-bottom:16px}
+details p,li{font-size:14px;color:var(--muted);margin:0 0 12px}
+ol{padding-left:22px;margin:0}
+.setup,.workbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+main>* , .workbench>*, .grid>*, .triple>*{min-width:0}
+.paper{position:sticky;top:16px;background-color:var(--paper);background-image:radial-gradient(#82a6d24a .9px,transparent .9px);background-size:17px 17px;border:1px solid #d0e1fa;border-radius:12px;overflow:hidden}
+.paper-head{padding:27px 30px 0}
+.paper h2{margin-top:5px;font-size:clamp(20px,2.1vw,29px)}
+.paper .mono{color:#405f80;margin-top:4px;font-size:15px}
+#printer{display:block;margin:0 auto;width:100%;height:clamp(300px,51vh,480px)}
+.legend{justify-content:center;font-size:13px;color:#3b5780;text-align:center;padding:7px 14px 20px}
+.legend i{width:10px;height:10px;background:#2053ad;border-radius:2px}
+.measures{display:grid;grid-template-columns:2fr 1fr 1fr;padding:21px 6px;gap:5px;background:#dae8fc;text-align:center}
+.measures div+div{border-left:1px solid #b7cbea}
+.measures span,.measures strong{display:block}
+.measures span{font-size:13px;color:#3f5b7e}
+.measures strong{font-weight:650;letter-spacing:-.02em;font-size:clamp(15px,1.28vw,18px);margin-top:4px}
+fieldset{border:0;margin:25px 0;min-width:0}
+legend{display:flex;flex-direction:row-reverse;gap:10px;align-items:baseline;font-size:17px;font-weight:700;margin-bottom:11px}
+legend small{font:600 14px Consolas,monospace;color:var(--blue);letter-spacing:.05em}
+.grid,.triple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.wide{grid-column:1/-1}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flag{color:#84480d;background:#fff1d8;font-size:12px;font-weight:600;padding:2px 7px;border-radius:4px}
+#notes{color:var(--orange);font-size:14px;margin:0 0 14px}
+#notes:empty{height:0}
+.handoff{font-size:13px;text-align:center;margin-top:11px}
+.titleline,.split{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.titleline h1{margin-top:5px}
+.status{text-align:right;min-width:min(100%,235px)}
+.status strong,.status span{display:block}
+.status strong{font-size:20px}
+.status span,.split{font-size:13px;color:var(--muted)}
+.blocked{color:var(--orange)}
+.unknown{color:#86520a}
+nav{display:flex;gap:27px;margin:20px 0 25px;border-bottom:1px solid var(--line)}
+nav button{padding:10px 1px 14px;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px}
+nav button[aria-pressed=true]:not(:disabled),nav button:not(:disabled):hover{background:none;border-bottom-color:var(--blue);color:var(--blue)}
+.workbench{gap:clamp(22px,3.3vw,53px)}
+#scene{width:100%;height:clamp(258px,44vh,495px);display:grid;place-items:center;position:relative}
+canvas#model{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas#model:active{cursor:grabbing}
+#placeholder{padding:24px;max-width:380px;color:var(--muted);text-align:center;font-size:15px}
+.tools{justify-content:center;margin:10px auto}
+.tools button{min-width:40px;min-height:40px;padding:7px 12px;font-size:14px}
+#readout{max-height:115px;overflow:auto}
+.dimensions{font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;padding:10px 20px;border-top:1px solid #ccdbef;background:#dae8fc}
+.dimensions span:last-child{margin-left:auto;color:#355478}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#filters button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 3px;font-size:14px}
+#filters b,#filters strong{font-size:18px}
+#filters button[aria-pressed=true]{color:white;background:var(--blue);border-color:transparent}
+#filters .blocked[aria-pressed=true]{background:var(--orange)}
+#filters .unknown[aria-pressed=true]{background:#81500d}
+.query{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;margin-top:14px}
+#issue,#history,#moves{padding:22px 0}
+#issue h2,#history h2,#moves h2{font-size:22px;margin-top:7px}
+#issue p{color:#344f70}
+.action{display:flex;align-items:baseline;gap:12px;padding:13px 15px;background:#eaf2ff;border-radius:6px;margin:15px 0 7px}
+.action b{color:#144ca7;white-space:nowrap;font-size:14px}
+#queue .caption{margin-bottom:8px}
+.scroll{max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.scroll button{display:flex;text-align:left;align-items:baseline;gap:10px;padding:14px 9px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.scroll span,.scroll em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll span{width:33%;flex-shrink:0}
+.scroll em{font-size:14px;color:var(--muted);font-style:normal;font-weight:400}
+#changes span{width:auto;flex:1;white-space:normal}
+.scroll button:focus-visible{outline-offset:-3px}
+#history,#moves{padding-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+td{border-bottom:1px solid var(--line);padding:8px 3px}
+tr:first-child{color:var(--blue);font-weight:600}
+#moves h2{margin-top:24px}
+#moves details{margin-top:14px}
+.stepnav{margin-top:23px}
+.stepnav button{width:50%;min-height:51px}
+#stepnote,#history p{font-size:14px}
+.record{margin-top:32px}
+dl{display:grid;grid-template-columns:max-content auto;gap:7px 24px;font-size:14px}
+dt{color:var(--muted)}
+.budget{margin-top:13px}
+@media(max-width:960px){
+ .setup,.workbench{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+ .measures{grid-template-columns:1fr 1fr}
+ .measures>div:first-child,.measures>div:first-child+div{border:0}
+ .measures>div:first-child{grid-column:1/-1}
+ #filters button{display:block;padding:7px}
+ #filters strong{display:block}
+}
+@media(max-width:799px){
+ header,main{width:min(94%,580px)}
+ header{height:61px;gap:6px}
+ header svg:first-child{max-width:28px}
+ header strong{font-size:19px}
+ .section{padding-left:9px;margin-left:4px;font-size:14px}
+ .offline{font-size:12px;gap:4px}
+ .setup,.workbench{grid-template-columns:1fr;gap:21px}
+ .paper{position:relative;top:auto}
+ .paper-head{padding:16px 17px 0}
+ .setup .paper{display:grid;grid-template-columns:47% 53%;align-items:center}
+ .setup .paper-head{padding:12px 0 12px 17px}
+ #printer{width:100%;height:156px}
+ .setup .legend{display:none}
+ .measures{grid-column:1/-1;padding:8px 2px;grid-template-columns:2fr 1fr 1fr}
+ .measures>div:first-child{grid-column:auto}
+ .measures>div:first-child+div{border-left:1px solid #b7cbea}
+ .measures strong,.paper .mono{font-size:13px;margin-top:2px}
+ .measures span{font-size:12px}
+ .grid,.triple{gap:12px}
+ .titleline{display:block}
+ .status{margin-top:8px;text-align:left}
+ .status strong{font-size:17px}
+ nav{gap:22px;margin:12px 0 16px}
+ #scene{height:clamp(187px,30vh,300px)}
+ .tools{gap:5px}
+ .tools button{padding:7px 9px}
+ .legend{padding:2px 5px 10px}
+ #readout{max-height:85px}
+ .dimensions{padding:6px 12px}
+ #filters button{display:flex;padding:7px 2px;gap:4px;font-size:13px}
+ .action{padding:12px;gap:8px}
+ .scroll button{font-size:14px}
+}
+@media(max-width:370px){
+ .offline svg{display:none}
+ .section{font-size:12px}
+ #filters button{display:block}
+ nav{gap:14px;font-size:14px}
+ .measures strong{font-size:12px}
+ .setup .paper-head{padding:12px 9px 0}
+ .setup h2{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media print{
+ .offline,.tools,nav,.query,#queue,.stepnav{display:none}
+ .paper{position:static}
+ .workbench,.setup{display:block}
+ .scroll,#readout{max-height:none;overflow:visible}
+}
+
+.range{margin:14px 0 16px}
+.range .split{gap:8px}
+.range b{color:#243d59}
+.track{height:7px;position:relative;margin:4px 0 8px;background:#d6e4f6}
+.track i{position:absolute;top:0;height:100%;background:#2558b1;min-width:2px}
+.track i.blocked{background:#b04420}
+.track i.allowed{background:#19816b}
+#history .edit{color:var(--blue);font-size:16px;font-weight:600}
+.pair{display:block;width:100%;text-align:left;margin-top:10px}
+.pair span{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:5px}
+</style>
+</head>
+<body>
+<header>
+  <svg width="37" height="37" aria-hidden="true" viewBox="0 0 36 36">
+    <path d="M18 1 34 9 18 17 2 9Z M2 13 18 21 34 13V19L18 27 2 19Z M2 23 18 31 34 23V27L18 35 2 27Z" fill="currentColor"/>
+    <path d="M18 8 23 10.5 18 13 13 10.5Z" fill="white"/>
+  </svg>
+  <strong>SimpleCAM</strong><span class="section">制造条件</span>
+  <span class="offline"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M4 4h12l3 8v4H1v-4Zm-3 8h5l2 2h4l2-2h5"/></svg>离线</span>
+</header>
+<noscript>请在浏览器中启用 JavaScript 后打开这个本地文件。</noscript>
+<main class="setup">
+  <aside class="paper">
+    <div class="paper-head">
+      <span class="caption">FDM &nbsp; / &nbsp; 成型空间</span>
+      <h2 id="space">—</h2>
+      <div id="volume" class="mono"></div>
+    </div>
+    <svg role="img" aria-label="打印空间与留边示意" id="printer" viewBox="0 0 520 440"></svg>
+    <div class="legend"><i></i>可用范围<span>·</span>已扣除四周留边</div>
+    <div class="measures">
+      <div><span>可用尺寸</span><strong id="area"></strong></div>
+      <div><span>壁厚初筛</span><strong id="wall"></strong></div>
+      <div><span>底厚初筛</span><strong id="floor"></strong></div>
+    </div>
+  </aside>
+  <form id="setup" novalidate>
+    <h1>设置打印条件</h1>
+    <p>对照实际打印机和切片预设，确认这次的制造范围。</p>
+    <fieldset>
+      <legend>设备 <small>01</small></legend>
+      <div class="grid">
+        <label>打印机<select id="model"></select></label>
+        <label id="modeField">喷头模式<select id="mode"></select></label>
+        <label id="customField" hidden>设备名<input id="custom" maxlength="96" placeholder="填写实际机型"></label>
+        <div class="wide triple" id="bounds"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>工艺 <small>02</small></legend>
+      <div class="grid">
+        <label>耗材<input id="material" list="materials" maxlength="96" required></label>
+        <datalist id="materials"></datalist>
+        <label>打印板<input id="plate" list="plates" maxlength="96" required></label>
+        <datalist id="plates"><option>Textured PEI</option><option>Smooth PEI</option><option>Cool Plate</option></datalist>
+        <label>喷嘴直径 <small>mm</small><input id="nozzle_mm" type="number" min="0" step="any" list="nozzles" required></label>
+        <datalist id="nozzles"></datalist>
+        <label>层高 <small>mm</small><input id="layer_mm" type="number" min="0" step="any" required></label>
+      </div>
+    </fieldset>
+    <details id="allowances">
+      <summary>留边与装配公差 <span class="flag">未标定</span></summary>
+      <p>单位为 mm。用保守的单侧偏差上限试算，直径按总尺寸计。默认值只作示例，请根据工艺调整。</p>
+      <div class="grid" id="tolerances"></div>
+    </details>
+    <details id="calibration">
+      <summary>如何标定这台设备？</summary>
+      <ol>
+        <li>保存配置。让 Agent 根据当前工艺准备孔销试片、切片与测量工单。</li>
+        <li>用同一设备、耗材批次、板面和预设试打。冷却后按测量页逐组测量、试配，导出读数。</li>
+        <li>把工单和读数交给 Agent，用 <code>calibrate</code> 核验并入库，再重跑匹配的设计。</li>
+      </ol>
+      <p>仅导出配置不会写入实测库。换批次或改工艺后需重新核对。</p>
+    </details>
+    <p id="notes" role="status"></p>
+    <button class="primary" id="save">导出配置 JSON <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></button>
+    <p class="handoff" id="handoff" aria-live="polite">将配置交给 Agent 做设计预检。切片、首件与实装仍需验证。</p>
+  </form>
+</main>
+
+<script id="payload" type="application/json">{"config":{"schema":"simplecam.profile/1","machine":{"model":"P2S","process":"fdm","mode":"single","build_mm":[256,256,256],"nozzle_mm":0.4,"layer_mm":0.2,"inset_mm":5,"plate":"Textured PEI","tolerances":{"printed":0.1,"stock":0.05,"offset":0.05,"face":0.1}},"material":"PETG","calibrated":false},"catalog":{"H3C":{"build_modes_mm":{"single":[330,320,325]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PCTG","EVA","PE","PP","PHA","HIPS","PAHT","PPA","PPS"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"H2C":{"build_modes_mm":{"left":[325,320,320],"right":[305,320,325],"dual_intersection":[300,320,320]},"default_mode":"left","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PPS"],"nozzle_mm":0.4,"recommended_layer_nozzle_ratio":[0.3,0.7],"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"H2D":{"build_modes_mm":{"single":[325,320,325],"left":[325,320,320],"right":[325,320,325],"dual_intersection":[300,320,320]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PPS"],"nozzle_mm":0.4,"recommended_layer_nozzle_ratio":[0.3,0.7],"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"H2S":{"build_modes_mm":{"single":[340,320,340]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"H2D Pro":{"build_modes_mm":{"single":[325,320,325],"dual_intersection":[300,320,320]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PPS"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"X2D":{"build_modes_mm":{"primary":[256,256,260],"auxiliary":[235.5,256,256],"dual_intersection":[235.5,256,256]},"default_mode":"primary","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"X1C":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"X1E":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PPS"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"P3C":{"build_modes_mm":{"single":[256,256,260]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET","BVOH","PCTG","EVA","PE","PP","PHA","HIPS","PAHT","PPA"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"P2S":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET"],"nozzle_mm":0.4,"recommended_layer_nozzle_ratio":[0.3,0.7],"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"P1S":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"P1P":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA","ABS","ASA","PC","PA","PET"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"A2L":{"build_modes_mm":{"single":[330,320,325]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"A1":{"build_modes_mm":{"single":[256,256,256]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]},"A1 mini":{"build_modes_mm":{"single":[180,180,180]},"default_mode":"single","materials":["PLA","PETG","TPU","PVA"],"nozzle_mm":0.4,"supported_nozzles_mm":[0.2,0.4,0.6,0.8]}},"factors":{"wall_mm":2,"floor_mm":2}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("payload").textContent);
+const mm = n => Number.isFinite(n) ? String(n && Math.abs(n)<1e-6 ? n : +n.toFixed(6)) : "—";
+const dimensions = arr => Array.isArray(arr) ? arr.map(mm).join(" × ") : "—";
+const modes = new Map(Object.entries({
+ single:"单头", dual_intersection:"双头共用区", left:"左喷头", right:"右喷头", primary:"主喷头", auxiliary:"辅助喷头"
+}));
+const {catalog, config, factors} = data;
+const initial = config.machine;
+const customMode = "";
+const has = name => Object.prototype.hasOwnProperty.call(catalog, name);
+const fields = ["length", "width", "height"];
+const tolerances = {printed:"打印件尺寸", stock:"标准件尺寸", offset:"中心偏移", face:"端面偏差"};
+const spec = () => has($("model").value) ? catalog[$("model").value] : null;
+const value = k => $(k).valueAsNumber;
+
+function addMeasure(group, name, title, amount) {
+  const label = document.createElement("label");
+  const el = document.createElement("input");
+  el.id = name; el.type = "number"; el.min = 0; el.step = "any";
+  el.value = amount; el.required = true;
+  label.append(title, el); $(group).append(label);
+}
+function setSize() {
+  const size = spec()?.build_modes_mm[$("mode").value];
+  fields.forEach((k,i) => {
+    $(k).value = size ? size[i] : "";
+    $(k).placeholder = "mm";
+  });
+}
+function hardware() {
+  const s = spec();
+  $("modeField").hidden = !s;
+  $("customField").hidden = !!s;
+  $("bounds").hidden = !!s;
+  $("mode").replaceChildren();
+  if (s) {
+    const keys = Object.keys(s.build_modes_mm);
+    for (const k of keys) $("mode").add(new Option(modes.get(k) || k,k));
+    $("mode").disabled = keys.length === 1;
+    $("mode").value = s.default_mode;
+    $("nozzle_mm").value = s.nozzle_mm;
+  }
+  $("materials").replaceChildren(...(s?.materials || []).map(m => new Option(m)));
+  $("nozzles").replaceChildren(...(s?.supported_nozzles_mm || []).map(n => new Option(n)));
+  setSize();
+}
+
+function buildVolume([X,Y,Z], inset) {
+  const svg = $("printer");
+  svg.replaceChildren();
+  const scale = Math.min(392/(X+Y), 327/(Z+.39*(X+Y)));
+  const px = ([x,y,z]) => [260+scale*(x-X/2-y+Y/2),214+scale*((x-X/2+y-Y/2)*.39-z+Z/2)];
+  const draw = (name, props) => {
+    const el = document.createElementNS(svg.namespaceURI, name);
+    for (const [k,v] of Object.entries(props)) el.setAttribute(k, v);
+    svg.append(el); return el;
+  };
+  const shape = (pts, fill, stroke, extras={}) => draw("polygon",
+    {points:pts.map(p=>px(p).join(",")).join(" "),fill,stroke,...extras});
+  const line = (a,b,color="#5c82bb",dash="") => {
+    const [x1,y1] = px(a),[x2,y2] = px(b);
+    draw("line",{x1,y1,x2,y2,stroke:color,"stroke-dasharray":dash});
+  };
+  const plane = (z,d=0) => [[d,d,z],[X-d,d,z],[X-d,Y-d,z],[d,Y-d,z]];
+  const raised = Z*.028;
+  const bed = plane(0), roof = plane(Z), lower = plane(-raised);
+  for (let i=1; i<=2; i++) shape([bed[i],bed[i+1],lower[i+1],lower[i]],i===1?"#11366f":"#315a9f","#143a70");
+  shape(bed,"#789bca","#143a70");
+  shape(plane(0,inset),"#2053ad","#fff");
+  const n = Math.min(32,Math.max(8,Math.round(Math.max(X,Y)/14)));
+  for (let i=1;i<n;i++) {
+    line([X*i/n,0,0],[X*i/n,Y,0],"#ffffff33");
+    line([0,Y*i/n,0],[X,Y*i/n,0],"#ffffff33");
+  }
+  for(let i of [0,3]) {
+    const j = (i+1)%4;
+    shape([bed[i],bed[j],roof[j],roof[i]],i?"#729edf20":"#719ded13","#789cd1");
+  }
+  for(let i=1;i<=4;i++) {
+    const u = Z*i/5;
+    line([0,0,u],[X,0,u],"#88a7cf66");
+    line([0,0,u],[0,Y,u],"#88a7cf66");
+  }
+  // An illustrative extrusion path. It is never exported as a machine instruction.
+  const size = Math.min(X,Y,Z)*.5;
+  const path = (u,v,w) => [X*.5+u*size,Y*.5+v*size,w*size];
+  for(let i=0;i<6;i++) {
+    const a = .4-i*.044, b = .32-i*.044;
+    shape([path(-a,-b,0),path(a,-b,0),path(a,b,0),path(-a,b,0)],"none","#ffbd78",{"stroke-width":1.5});
+  }
+  const [x,y] = px(path(.4,.32,0)), t = size*scale/95;
+  const trace = (d, fill, stroke="#133565") => draw("path",{d,fill,stroke,transform:"translate("+x+" "+y+") scale("+t+")","stroke-linejoin":"round"});
+  trace("M-16 -43h32v22L6 -7H3V0h-6v-7h-3l-10-14Z","#ffa849");
+  trace("M-16 -23 0 -17 16 -23 M0 -17V-7","none");
+  trace("M-31 -93 0 -105 31 -93V-44L0 -32 -31 -44Z","#fbfdff");
+  trace("M0 -81 31 -93V-44L0 -32Z","#a9c6ec");
+  trace("M-31 -93 0 -81 31 -93","none");
+  for(let i=0;i<4;i++) trace("M-24 "+(-79+i*7)+" l18 7","none");
+  shape(roof,"#ffffff33","#628abe",{"stroke-width":1.3});
+  for(let i=1;i<4;i++) line(bed[i],roof[i],"#4c72a6",i===2?"4 4":"");
+  const dim = (a,b,offset,angle,label) => {
+    const [x1,y1] = px(a),[x2,y2] = px(b);
+    const x = (x1+x2)/2+offset[0], y = (y1+y2)/2+offset[1];
+    const el = draw("text",{x,y,fill:"#2a507c","text-anchor":"middle",transform:"rotate("+angle+" "+x+" "+y+")","font-size":"15","font-family":"Consolas,monospace"});
+    el.textContent = label;
+  };
+  dim(bed[1],bed[2],[11,26],-21,"Y "+mm(Y));
+  dim(bed[2],bed[3],[-11,26],21,"X "+mm(X));
+  dim(bed[1],roof[1],[26,0],-90,"Z "+mm(Z));
+}
+function refresh(submit=false) {
+  const s = spec();
+  const model = s ? $("model").value : $("custom").value.trim();
+  const material = $("material").value.trim(), plate = $("plate").value.trim();
+  const build = fields.map(value), edge = value("inset_mm");
+  const n = value("nozzle_mm"), h = value("layer_mm");
+  const dev = Object.fromEntries(Object.keys(tolerances).map(k => [k,value(k)]));
+  const errors = [], notices = [];
+  function check(id, valid, msg) {
+    if (!valid) errors.push([id,msg]);
+    $(id).setAttribute("aria-invalid",String(!valid));
+  }
+  const textOK = text => text && !/[\x00-\x1f\x7f]/.test(text);
+  if (!s) check("custom",textOK(model)&&!has(model),"请填写自定义设备名，已收录机型请从列表选择。");
+  fields.forEach((f,i)=>check(f,build[i]>0,"请填写正数成型尺寸。"));
+  check("material",textOK(material),"请填写实际耗材名。");
+  check("plate",textOK(plate),"请填写实际打印板。");
+  check("nozzle_mm",n>0,"喷嘴直径必须大于零。");
+  check("layer_mm",h>0 && h<n,"层高应大于零且小于喷嘴直径。");
+  check("inset_mm",edge>=0 && edge*2<Math.min(build[0],build[1]),"留边过大或缺失，请核对剩余空间。");
+  for(const [k,v] of Object.entries(dev)) check(k,v>0,tolerances[k]+"需填写正数试算值。");
+  if(!s) notices.push("自定义机型需自行核对成型范围、喷嘴及材料适配。");
+  if(s?.supported_nozzles_mm && !s.supported_nozzles_mm.includes(n)) notices.push("目录未确认该喷嘴。");
+  if(s?.materials && !s.materials.some(m=>m.toLowerCase()===material.toLowerCase())) notices.push("目录未确认该材料。");
+  const ratio = s?.recommended_layer_nozzle_ratio;
+  if(ratio && (h<n*ratio[0]-1e-8 || h>n*ratio[1]+1e-8)) notices.push("层高超出目录建议范围。");
+  $("space").textContent = model || "自定义 FDM";
+  $("volume").textContent = dimensions(build)+" mm";
+  const valid = build.every(a=>a>0) && edge>=0 && edge*2<Math.min(...build.slice(0,2));
+  if(valid) buildVolume(build,edge); else $("printer").replaceChildren();
+  $("area").textContent = valid ? dimensions([build[0]-2*edge,build[1]-2*edge,build[2]])+" mm" : "—";
+  $("wall").textContent = n>0 ? mm(factors.wall_mm*n)+" mm" : "—";
+  $("floor").textContent = h>0 ? mm(factors.floor_mm*h)+" mm" : "—";
+  $("notes").textContent = errors.length ? errors[0][1] : notices.join(" ");
+  $("handoff").textContent = "将配置交给 Agent 做设计预检。切片、首件与实装仍需验证。";
+  if (!submit) return;
+  if (errors.length) {
+    const field = $(errors[0][0]);
+    if ($("allowances").contains(field)) $("allowances").open = true;
+    field.focus(); return;
+  }
+  const machine = {model, process:"fdm", build_mm:build, nozzle_mm:n, layer_mm:h, inset_mm:edge, plate, tolerances:dev};
+  if(s) machine.mode = $("mode").value;
+  const file = JSON.stringify({schema:config.schema,machine,material,calibrated:false},null,2);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([file],{type:"application/json"}));
+  a.download = "simplecam-profile.json";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $("handoff").textContent = "请将下载的 simplecam-profile.json 和设计需求一起交给 Agent，说明哪些尺寸不能改。";
+}
+
+for(const name of Object.keys(catalog).sort()) $("model").add(new Option(name,name));
+$("model").add(new Option("自定义 FDM",customMode));
+$("model").value = has(initial.model) ? initial.model : customMode;
+fields.forEach((f,i)=>addMeasure("bounds",f,["X","Y","Z"][i]+" · mm",initial.build_mm[i]));
+addMeasure("tolerances","inset_mm","打印板每侧留边",initial.inset_mm);
+for (const [k,name] of Object.entries(tolerances)) addMeasure("tolerances",k,name,initial.tolerances[k]);
+hardware();
+if(spec()) $("mode").value = initial.mode;
+else $("custom").value = initial.model;
+for (const k of ["plate","nozzle_mm","layer_mm"]) $(k).value = initial[k];
+$("material").value = config.material;
+fields.forEach((f,i)=>$(f).value = initial.build_mm[i]);
+if(spec() && initial.build_mm.some((n,i)=>n!==spec().build_modes_mm[initial.mode][i])) {
+  $("bounds").hidden = false;
+  fields.forEach(k=>$(k).readOnly=true);
+}
+$("setup").addEventListener("input", e => {
+  if(e.target === $("model") || e.target === $("mode")) {
+    fields.forEach(k=>$(k).readOnly=false);
+    if(e.target === $("model")) hardware();
+    else { $("bounds").hidden=true; setSize(); }
+  }
+  refresh();
+});
+$("setup").addEventListener("submit",e=>{e.preventDefault();refresh(true)});
+refresh();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "Outer_mm", "expression": "$outer mm"}},
+    {"command": "parameters.add", "params": {"name": "Height_mm", "expression": "$height mm"}},
+    {"command": "solid.cylinder", "params": {
+      "name": "Blank", "body_name": "$part", "base": [0, 0, $base], "axis": "Z",
+      "diameter": "Outer_mm", "height": "Height_mm", "operation": "new"
+    }},
+    {"command": "parameters.add", "params": {"name": "Bore_mm", "expression": "$bore mm"}},
+    {"command": "solid.cylinder", "params": {
+      "name": "Bore", "base": [0, 0, $cut_base], "axis": "Z",
+      "diameter": "Bore_mm", "height": "Height_mm + 2 mm", "operation": "cut"
+    }},
+    {"command": "inspect.measure", "params": {}}
+  ]
+}

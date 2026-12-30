@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>{{title}} · SimpleCAM</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <svg width="37" height="37" aria-hidden="true" viewBox="0 0 36 36">
+    <path d="M18 1 34 9 18 17 2 9Z M2 13 18 21 34 13V19L18 27 2 19Z M2 23 18 31 34 23V27L18 35 2 27Z" fill="currentColor"/>
+    <path d="M18 8 23 10.5 18 13 13 10.5Z" fill="white"/>
+  </svg>
+  <strong>SimpleCAM</strong><span class="section">{{title}}</span>
+  <span class="offline"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M4 4h12l3 8v4H1v-4Zm-3 8h5l2 2h4l2-2h5"/></svg>离线</span>
+</header>
+<noscript>请在浏览器中启用 JavaScript 后打开这个本地文件。</noscript>
+{{body}}
+<script id="payload" type="application/json">{{data}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("payload").textContent);
+const mm = n => Number.isFinite(n) ? String(n && Math.abs(n)<1e-6 ? n : +n.toFixed(6)) : "—";
+const dimensions = arr => Array.isArray(arr) ? arr.map(mm).join(" × ") : "—";
+const modes = new Map(Object.entries({
+ single:"单头", dual_intersection:"双头共用区", left:"左喷头", right:"右喷头", primary:"主喷头", auxiliary:"辅助喷头"
+}));
+{{script}}
+</script>
+</body>
+</html>

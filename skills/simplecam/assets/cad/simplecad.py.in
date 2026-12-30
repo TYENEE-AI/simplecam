@@ -1,0 +1,59 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["simplecadapi"]
+#
+# [tool.simplecadapi]
+# id = "simplecam-$part"
+# revision = "1.0.0"
+# ///
+"""Round stock or sleeve. Dimensions in mm, axis +Z."""
+
+import marimo
+
+app = marimo.App()
+
+with app.setup:
+    import simplecadapi as scad
+
+
+@app.cell
+def _():
+    # ---- params: turned profile ----
+    OUTER_MM = $outer
+    HEIGHT_MM = $height
+    BASE_Z_MM = $base
+    BORE_MM = $bore
+    return BASE_Z_MM, BORE_MM, HEIGHT_MM, OUTER_MM
+
+
+@app.cell
+def _(BASE_Z_MM, HEIGHT_MM, OUTER_MM):
+    # ---- feature: blank (build) ----
+    blank = scad.make_cylinder_rsolid(
+        radius=OUTER_MM / 2, height=HEIGHT_MM, bottom_face_center=(0, 0, BASE_Z_MM))
+    return (blank,)
+
+
+@app.cell
+def _(BASE_Z_MM, BORE_MM, HEIGHT_MM, OUTER_MM, blank):
+    # ---- feature: through-bore (subtract) ----
+    if not 0 <= BORE_MM < OUTER_MM:
+        raise ValueError("Bore diameter must be smaller than the outside diameter.")
+    if BORE_MM:
+        _tool = scad.make_cylinder_rsolid(
+            radius=BORE_MM / 2, height=HEIGHT_MM + 2, bottom_face_center=(0, 0, BASE_Z_MM - 1))
+        profile = scad.cut_rsolid(blank, _tool)
+    else:
+        profile = blank
+    return (profile,)
+
+
+@app.cell
+def _(profile):
+    # ---- product: one part in assembly coordinates ----
+    product = scad.make_part_rpart(part_id=scad.notebook_id(), body=profile, name="$part")
+    return (product,)
+
+
+if __name__ == "__main__":
+    app.run()

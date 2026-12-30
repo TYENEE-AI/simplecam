@@ -1,0 +1,4 @@
+interface:
+  display_name: "SimpleCAM"
+  short_description: "在建模前检查制造与装配条件，复核 CAD 回改结果"
+  default_prompt: "用 $simplecam 检查打印与装配条件，锁定标准件，再把可行的修改交给我的 CAD 工具并复验。"

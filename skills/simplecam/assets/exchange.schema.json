@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimpleCAM CAD exchange",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/returned"
+    }
+  ],
+  "$defs": {
+    "file": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "simplecam.request/1"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "action": {
+          "enum": [
+            "build",
+            "rebuild"
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "order": {
+          "type": "object",
+          "required": [
+            "schema",
+            "parameters",
+            "design_sha256",
+            "instances",
+            "interfaces",
+            "assembly",
+            "intent_source"
+          ],
+          "properties": {
+            "schema": {
+              "const": "simplecam.design/2"
+            },
+            "design_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "parameters": {
+              "type": "array"
+            },
+            "intent_source": {
+              "type": "object",
+              "required": [
+                "cad"
+              ]
+            }
+          }
+        },
+        "physical_release": {
+          "const": false
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "source_sha256",
+        "provider",
+        "action",
+        "outputs",
+        "order",
+        "physical_release",
+        "request_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "returned": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "simplecam.return/1"
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parts": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "$ref": "#/$defs/file"
+              },
+              "native": {
+                "$ref": "#/$defs/file"
+              }
+            },
+            "required": [
+              "step",
+              "native"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "provider",
+        "request_sha256",
+        "parts"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

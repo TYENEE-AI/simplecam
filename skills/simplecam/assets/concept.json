@@ -1,0 +1,14 @@
+{
+  "schema":"simplecam.concept/1",
+  "project":"fixture",
+  "intent":"可更换的正交导向，维护时从外侧取出",
+  "machine":{"model":"P2S","nozzle_mm":0.4,"layer_mm":0.2},
+  "preserve":["两个导孔的工作段均需按轴向成形"],
+  "base":"foot",
+  "functions":[
+    {"id":"foot","role":"定位","box_mm":[[0,0,0],[35,22,8]],"material":"PETG","features":[{"id":"seat","kind":"bore","axis":"Z","vertical":true}]},
+    {"id":"guide","role":"导向","box_mm":[[3,0,8],[33,22,28]],"material":"PETG","entry":["+Z"],"features":[{"id":"bearing","kind":"bore","axis":"X","vertical":true}]}
+  ],
+  "interfaces":[{"id":"joint","pair":["foot","guide"],"methods":["integral","connector","screw"],"moving":false,"service":true,"continuous":true,"loaded":true,"driver_mm":6,"access_mm":4}],
+  "reserves":[{"id":"service","purpose":"开口净空","box_mm":[[3,-16,8],[33,0,28]]}]
+}

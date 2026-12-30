@@ -1,0 +1,97 @@
+{
+  "bridge": {
+    "title": "桥接与端部锚固",
+    "axis": "span_mm",
+    "limit": "max_sag_mm",
+    "parameters": {
+      "anchor_a_mm": 3,
+      "anchor_b_mm": 3,
+      "deck_mm": 1,
+      "rise_mm": 8,
+      "width_mm": 8
+    },
+    "readings": [
+      "sag_mm"
+    ],
+    "instruction": "核对首条跨桥挤出路径的方向和两个落脚区。固定上层参考面，量跨中底边相对两端连线的最大下垂。未成桥、锚点脱开或断丝请记为缺陷。"
+  },
+  "overhang": {
+    "title": "斜面悬垂",
+    "axis": "from_horizontal_deg",
+    "limit": "max_deviation_mm",
+    "parameters": {
+      "run_mm": 8,
+      "web_mm": 2,
+      "width_mm": 8,
+      "heel_mm": 5
+    },
+    "readings": [
+      "deviation_mm"
+    ],
+    "instruction": "倾角从水平面量起。用轮廓仪或角规沿悬空底面检查相对标称斜面的最大法向偏差。分层、表面失稳或断丝记为缺陷。"
+  },
+  "foot": {
+    "title": "首层孔口净胀量",
+    "axis": "diameter_mm",
+    "limit": "max_radial_growth_mm",
+    "parameters": {
+      "size_mm": 18,
+      "height_mm": 6
+    },
+    "readings": [
+      "first_x_mm",
+      "middle_x_mm",
+      "first_y_mm",
+      "middle_y_mm"
+    ],
+    "instruction": "保留切片补偿。沿两个正交方向分别测首层孔口与中部直径，取两者差值的一半。若量爪无法分辨首层，请用光学方法或保留待测，勿扩孔。"
+  },
+  "horizontal_bore": {
+    "title": "水平通孔",
+    "axis": "diameter_mm",
+    "limit": "max_diameter_error_mm",
+    "parameters": {
+      "depth_mm": 8,
+      "edge_mm": 4
+    },
+    "readings": [
+      "across_mm",
+      "vertical_mm"
+    ],
+    "instruction": "沿水平方向和竖直方向量通孔最窄净径。用通止规检查贯通状态。孔顶塌陷、内瘤或近孔口大而中段堵塞记为缺陷。"
+  },
+  "wall": {
+    "title": "薄壁成形",
+    "axis": "thickness_mm",
+    "limit": "min_actual_mm",
+    "parameters": {
+      "length_mm": 18,
+      "height_mm": 10,
+      "base_mm": 2,
+      "footprint_mm": 6
+    },
+    "readings": [
+      "thinnest_mm"
+    ],
+    "instruction": "确认切片路径沿全长连续。冷却后避开基座，在两端和中央、多高度测厚，填最薄读数。缺线、穿孔、分离或塌倒记为缺陷。"
+  },
+  "snap_cycle": {
+    "title": "卡扣悬臂循环",
+    "axis": "cycles",
+    "limit": "max_set_mm",
+    "parameters": {
+      "beam_mm": 20,
+      "thickness_mm": 1.5,
+      "width_mm": 5,
+      "deflection_mm": 0.6,
+      "grip_mm": 10,
+      "rest_s": 60,
+      "period_s": 5
+    },
+    "readings": [
+      "set_mm",
+      "completed_cycles"
+    ],
+    "instruction": "在与实际卡扣相同的工况下夹紧宽端，用限位夹具按规定周期令自由端沿局部 +Y 弯曲并释放。静置规定时间后量永久偏移。出现裂纹、失效立即结束并记录已完成次数。仅筛查梁体弯曲，不能证明锁扣保持力或寿命。"
+  }
+}

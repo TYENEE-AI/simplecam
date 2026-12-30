@@ -1,0 +1,48 @@
+{
+  "schema":"simplecam.rulebook/1",
+  "version":"0.8.0",
+  "process":"fdm",
+  "sources":{
+    "screen":"SimpleCAM dimensional screen, revision 1. Conservative project default. A declared minimum is maintained across revisions.",
+    "device":"Selected model, head mode and manual. Catalogue materials are not exhaustive.",
+    "cad":"Text-to-CAD oriented STEP, retain engine, version, scope and original severity.",
+    "geometry":"SimpleCAM directional sections and support geometry. Sampled, not an exhaustive measurement.",
+    "design":"Design owner requirement. No implied tolerance or material capability.",
+    "slice":"Slicer job matched to the approved CAD revision, plate and process.",
+    "joint":"Interface identity, functional motion and fastener specification.",
+    "test":"Scoped process trials, actual settings and operator records."
+  },
+  "metrics":[
+    {"id":"wall_mm","title":"直立壁厚","unit":"mm","op":"min","scale":"nozzle_mm","factor":2,"severity":"blocked","source":"screen","owner":"CAD","action":"保留配合基准，检查壁厚、实际路径与承载要求。"},
+    {"id":"floor_mm","title":"水平底厚","unit":"mm","op":"min","scale":"layer_mm","factor":2,"severity":"blocked","source":"screen","owner":"CAD","action":"核对原底面，按层高加厚并重测水平截面。"},
+    {"id":"bore_mm","title":"内圆柱最小直径","unit":"mm","op":"min","limit_key":"min_bore_mm","source":"geometry","owner":"CAD","action":"核对孔轴方向、首层孔口、功能轴及直径公差。"},
+    {"id":"horizontal_bore_mm","title":"水平孔直径","unit":"mm","op":"min","source":"test","owner":"CAD","action":"优先换方向，保留功能孔截面，复核孔顶与水平孔试片。"},
+    {"id":"pin_mm","title":"实心柱直径","unit":"mm","op":"min","limit_key":"min_pin_mm","source":"geometry","owner":"CAD","action":"核对实心截面、让位及根部过渡。"},
+    {"id":"pin_ratio","title":"柱自由长径比","unit":"ratio","op":"max","limit_key":"max_pin_ratio","source":"geometry","owner":"CAD+CAE","action":"调整自由长度或加支承，按横载和根部请求复算。"},
+    {"id":"pin_root_mm","title":"柱根圆角","unit":"mm","op":"min","source":"design","owner":"CAD+CAE","action":"核对根部过渡和配合件倒角的让位空间。"},
+    {"id":"bridge_mm","title":"双侧承托候选跨距","unit":"mm","op":"max","limit_key":"bridge_max_mm","source":"test","owner":"process","action":"核对路径、两端锚固、试桥能力及支撑退出方向。"},
+    {"id":"anchor_mm","title":"单端最短承托","unit":"mm","op":"min","limit_key":"anchor_mm","source":"test","owner":"process","action":"从上一层实体重算双侧有效搭接。"},
+    {"id":"slope_deg","title":"相对水平面的最小悬垂角","unit":"deg","op":"min","source":"test","owner":"CAD","action":"按打印向上轴核对斜面，复核外观和拆撑。"},
+    {"id":"support_mm3","title":"估算支撑体积","unit":"mm3","op":"max","limit_key":"max_support_mm3","source":"cad","owner":"process","action":"调姿，按实际支撑接触区检查拆除。"},
+    {"id":"bed_mm2","title":"最小直接贴床面积","unit":"mm2","op":"min","limit_key":"min_bed_mm2","source":"geometry","owner":"process","action":"检查附着、底座或筏层、接触区域与重心投影。"},
+    {"id":"large_bed_mm2","title":"大平面贴床面积","unit":"mm2","op":"max","source":"geometry","owner":"process","action":"结合材料收缩、板面和边缘试验复核翘曲。"},
+    {"id":"aspect","title":"高度除以贴床面积平方根","unit":"ratio","op":"max","source":"geometry","owner":"process","action":"核查高瘦件附着与支撑，不从面积推断稳定性。"},
+    {"id":"tip_mm","title":"投影支承裕量","unit":"mm","op":"min","limit_key":"min_tip_margin_mm","source":"geometry","owner":"process","action":"核对首层支承和实际重心。"},
+    {"id":"cusp_mm","title":"表面台阶","unit":"mm","op":"max","source":"cad","owner":"concept","action":"核对可见或滑动面，比较层高和朝向。"},
+    {"id":"text_depth_mm","title":"标识凹凸高度","unit":"mm","op":"min","source":"design","owner":"concept","action":"核查层数、刻字深度与实际保留。"},
+    {"id":"text_stroke_mm","title":"标识笔画宽度","unit":"mm","op":"min","source":"design","owner":"concept","action":"按实际线宽检查路径连续性和辨识。"},
+    {"id":"slot_mm","title":"单件槽宽","unit":"mm","op":"min","source":"cad","owner":"CAD","action":"核查槽底、工具通道及清理空间。"},
+    {"id":"in_place_mm","title":"原位打印单侧自由间隙","unit":"mm","op":"min","source":"design","owner":"CAD","action":"检查起印、侧壁与顶层粘连、支撑退出和释放。"},
+    {"id":"bed_relief_mm","title":"贴床功能边让位","unit":"mm","op":"min","source":"test","owner":"CAD","action":"按实测净胀量检查，禁止对切片已补偿值重复扣减。"}
+  ],
+  "checks":{
+    "device":{"source":"device","stage":"plan,check","evidence":"model, envelope, materials, temperature, selected and observed recipe"},
+    "printing":{"source":"cad","stage":"check","evidence":"oriented STEP, item count, limit, severity, source and version"},
+    "dfm.local":{"source":"geometry","stage":"check","evidence":"located oriented STEP probes and unmeasured intervals"},
+    "fit":{"source":"design","stage":"plan,check","evidence":"tolerance interval, feature role and fitted section"},
+    "assembly":{"source":"joint","stage":"plan,check","evidence":"order, insertion sweep, positive retention, service and tool access"},
+    "join":{"source":"joint","stage":"plan,check","evidence":"integration, motion, alignment, access, retention, fastening, bonding"},
+    "deposition":{"source":"slice","stage":"check","evidence":"plate, instance, local path, support and previous layer"},
+    "calibration":{"source":"test","stage":"plan,check","evidence":"condition, specimen, operator and run identity"}
+  }
+}

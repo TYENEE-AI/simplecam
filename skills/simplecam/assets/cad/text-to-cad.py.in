@@ -1,0 +1,24 @@
+"""Dimensions in mm. This model is built by cad run."""
+import build123d as bd
+from cad import model
+
+OUTER_MM = $outer
+HEIGHT_MM = $height
+BASE_Z_MM = $base
+BORE_MM = $bore_expr
+
+
+@model
+def $part():
+    if not 0 <= BORE_MM < OUTER_MM:
+        raise ValueError("Bore diameter must be smaller than the outside diameter.")
+    align = (bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)
+    body = bd.Cylinder(OUTER_MM / 2, HEIGHT_MM, align=align)
+    if BORE_MM:
+        tool = bd.Cylinder(BORE_MM / 2, HEIGHT_MM + 2, align=align)
+        body = body - bd.Pos(0, 0, -1) * tool
+    return bd.Pos(0, 0, BASE_Z_MM) * body
+
+
+if __name__ == "__main__":
+    $part()

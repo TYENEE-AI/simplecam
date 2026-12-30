@@ -1,0 +1,1333 @@
+{
+  "schema": "simplecam.bambu.1",
+  "source": "https://bambulab.cn/zh-cn/support/documentation",
+  "catalog_sha256": "5e0d43da5af1ab46d9465b786a0d8cbe270218ab6d230e7d280deb9e10144465",
+  "scope": "厂家标称参数，仅供初筛。材料列常见未增强基料，未列出需查证。机台精度、预设、耗材批次和禁区未标定。",
+  "models": {
+    "H3C": {
+      "model": "H3C",
+      "technology": "fdm",
+      "build_mm": [
+        330,
+        320,
+        325
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          330,
+          320,
+          325
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 350,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PCTG",
+        "EVA",
+        "PE",
+        "PP",
+        "PHA",
+        "HIPS",
+        "PAHT",
+        "PPA",
+        "PPS"
+      ],
+      "notes": [
+        "2.85 mm 耗材只允许使用手册指定的直通口。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/748b04354b7c4e61939cdab75b98cde5.pdf",
+          "name": "快速入门指南 - 拓竹H3C.pdf",
+          "sha256": "abc8d869dabd06232d855c002a581d320dc9fc0362423e24aade8a1122771f0c",
+          "pages": [
+            34,
+            35,
+            36
+          ]
+        }
+      }
+    },
+    "H2C": {
+      "model": "H2C",
+      "technology": "fdm",
+      "build_mm": [
+        325,
+        320,
+        320
+      ],
+      "default_mode": "left",
+      "build_modes_mm": {
+        "left": [
+          325,
+          320,
+          320
+        ],
+        "right": [
+          305,
+          320,
+          325
+        ],
+        "dual_intersection": [
+          300,
+          320,
+          320
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 350,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PPS"
+      ],
+      "source_conflicts": [
+        {
+          "field": "build_modes_mm.dual_intersection",
+          "table_z_mm": 325,
+          "web_z_mm": 320,
+          "provisional_z_mm": 320
+        }
+      ],
+      "recommended_layer_nozzle_ratio": [
+        0.3,
+        0.7
+      ],
+      "notes": [
+        "以左热端为基准。右热端选定直径后须核对耗材映射和打印区域。",
+        "双头交集高度在快速指南与官网技术参数间有差异，取较小值 320 mm 预筛，须核对所用预设。",
+        "双头按两头设计域交集预筛。逐材料检查各自的 XY 偏移、Z 上限、支撑及冲刷区域。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table",
+          "manual",
+          "web"
+        ],
+        "nozzle_mm": [
+          "manual"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ],
+        "recommended_layer_nozzle_ratio": [
+          "manual"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/3779932dd0f5443e906bee0efad2653a.pdf",
+          "name": "快速入门指南 - H2C AMS 套装.pdf",
+          "sha256": "31f1b1ec02738d4689df9516cad0b59572e59e29fab33faa5d03644f2e892b5e",
+          "pages": [
+            38,
+            39
+          ]
+        },
+        "manual": {
+          "url": "https://csm.bblcdn.cn/hub/ed80c3cae87d41019a1e08665acaa5c3.pdf",
+          "name": "3D 打印用户手册 - H2C.pdf",
+          "sha256": "127e8bc56144786a34fcce7cfb6e2cc1ed4341fdb343b7e423aeb93e853f880a",
+          "pages": [
+            16,
+            54,
+            81,
+            82,
+            107
+          ]
+        },
+        "web": {
+          "url": "https://bambulab.cn/zh-cn/h2c/specs",
+          "sha256": "a5dd4a84a8e1bacb47072b63b66a338562b3b01cba8a2ffc84b0c33fa5c9b491",
+          "section": "机身 / 打印尺寸"
+        }
+      }
+    },
+    "H2D": {
+      "model": "H2D",
+      "technology": "fdm",
+      "build_mm": [
+        325,
+        320,
+        325
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          325,
+          320,
+          325
+        ],
+        "left": [
+          325,
+          320,
+          320
+        ],
+        "right": [
+          325,
+          320,
+          325
+        ],
+        "dual_intersection": [
+          300,
+          320,
+          320
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 350,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PPS"
+      ],
+      "source_conflicts": [
+        {
+          "field": "build_modes_mm.dual_intersection",
+          "table_z_mm": 325,
+          "web_z_mm": 320,
+          "provisional_z_mm": 320
+        }
+      ],
+      "recommended_layer_nozzle_ratio": [
+        0.3,
+        0.7
+      ],
+      "notes": [
+        "单喷高 325 mm 仅适用于右头。左头最高 320 mm。",
+        "双头交集高度在快速指南与官网技术参数间有差异，取较小值 320 mm 预筛，须核对所用预设。",
+        "双头按两头设计域交集预筛。逐材料检查各自的 XY 偏移、Z 上限、支撑及冲刷区域。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table",
+          "manual",
+          "web"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ],
+        "recommended_layer_nozzle_ratio": [
+          "manual"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/default/a7b55dc4f5ec462fb4ab9551e5c3957f.pdf",
+          "name": "快速入门指南 - H2D.pdf",
+          "sha256": "da79a56a6f22f237055aaae2046d0de1bd9158f5639a0f17691808bf659cb878",
+          "pages": [
+            24,
+            25
+          ]
+        },
+        "manual": {
+          "url": "https://csm.bblcdn.cn/hub/3219a6a9241f464d9f0873e66ef29555.pdf",
+          "name": "3D 打印用户手册 - H2D.pdf",
+          "sha256": "5f1612bd633c04d2a3d08fc0d19d2095362bac0020647a24d0d46295ced7ead6",
+          "pages": [
+            52,
+            68,
+            69
+          ]
+        },
+        "web": {
+          "url": "https://bambulab.cn/zh-cn/h2d/tech-specs",
+          "sha256": "e93c66954536c175186558d50b70c70bc74506a614e94e14050cd61e315e7c18",
+          "section": "机身 / 打印尺寸"
+        }
+      }
+    },
+    "H2S": {
+      "model": "H2S",
+      "technology": "fdm",
+      "build_mm": [
+        340,
+        320,
+        340
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          340,
+          320,
+          340
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 350,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH"
+      ],
+      "notes": [],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/3d64c5f0cdad4df4843c3816482d46e7.pdf",
+          "name": "快速入门指南 - H2S 激光全能套装.pdf",
+          "sha256": "2e546b4f43757cd9f2d0a2d909bbbac081d3b4c9417389fa3ac0fbfb120f7f7c",
+          "pages": [
+            33,
+            34
+          ]
+        }
+      }
+    },
+    "H2D Pro": {
+      "model": "H2D Pro",
+      "technology": "fdm",
+      "build_mm": [
+        325,
+        320,
+        325
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          325,
+          320,
+          325
+        ],
+        "dual_intersection": [
+          300,
+          320,
+          320
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 350,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PPS"
+      ],
+      "source_conflicts": [
+        {
+          "field": "build_modes_mm.dual_intersection",
+          "table_z_mm": 325,
+          "web_z_mm": 320,
+          "provisional_z_mm": 320
+        }
+      ],
+      "notes": [
+        "单喷具体左右范围须以该型号的实际预设复核。",
+        "双头交集高度在快速指南与官网技术参数间有差异，取较小值 320 mm 预筛，须核对所用预设。",
+        "双头按两头设计域交集预筛。逐材料检查各自的 XY 偏移、Z 上限、支撑及冲刷区域。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table",
+          "web"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/46b1ed881b7d469aa46145183776b3b5.pdf",
+          "name": "快速入门指南 - H2D Pro AMS 套装.pdf",
+          "sha256": "f8fba1e91a19a08c27819e0ffe1eecc5e44b892fe8e17b516d0ef8ba495c7801",
+          "pages": [
+            45,
+            46
+          ]
+        },
+        "web": {
+          "url": "https://bambulab.cn/zh-cn/h2d-pro/tech-specs",
+          "sha256": "fae662bd4468d21d4cc68fc1b0dfe105a8cf95bd25025d29887cf53003b346bd",
+          "section": "机身 / 打印尺寸"
+        }
+      }
+    },
+    "X2D": {
+      "model": "X2D",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        260
+      ],
+      "default_mode": "primary",
+      "build_modes_mm": {
+        "primary": [
+          256,
+          256,
+          260
+        ],
+        "auxiliary": [
+          235.5,
+          256,
+          256
+        ],
+        "dual_intersection": [
+          235.5,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 120,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET"
+      ],
+      "notes": [
+        "主热端与辅助热端材料和区域不同，辅助热端对发泡 PLA 和普通 TPU 有限制。",
+        "双头按两头设计域交集预筛。逐材料检查各自的 XY 偏移、Z 上限、支撑及冲刷区域。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table",
+          "manual"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/5a02df89a9474f6cb32c41fb4c876b01.pdf",
+          "name": "快速入门指南 - X2D.pdf",
+          "sha256": "f16501c8255621c408bcd32fde82e7d3fdc078adf0d0e8608e68b8e84cf2589c",
+          "pages": [
+            33,
+            34,
+            35
+          ]
+        },
+        "manual": {
+          "url": "https://csm.bblcdn.cn/hub/bcef71ed8da34c49a7fc5c7b93a26cfa.pdf",
+          "name": "3D 打印用户手册 - X2D.pdf",
+          "sha256": "63bf78dc49696b4750dbbd978cf8a327b10dc5f962d095ee206f5c486c4bfb8a",
+          "pages": [
+            74,
+            75
+          ]
+        }
+      }
+    },
+    "X1C": {
+      "model": "X1C",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 110,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET"
+      ],
+      "notes": [
+        "热床以 220 V 记录，110 V 版本的手册值为 120 °C。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/default/2f1d73fa40ef4ec594cdbad4809fa1e0.pdf",
+          "name": "快速入门指南 - X1C.pdf",
+          "sha256": "9f81ee8ee873e63199bd9aa4b075c4f722ff3acee5121892e3f566abab34da18",
+          "pages": [
+            13
+          ]
+        }
+      }
+    },
+    "X1E": {
+      "model": "X1E",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 320,
+      "max_bed_c": 110,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PPS"
+      ],
+      "notes": [
+        "热床以 220 V 记录，110 V 版本的手册值为 120 °C。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/default/20bf0aae3272412e87ae8d05c6c97ce2.pdf",
+          "name": "快速入门指南 - X1E.pdf",
+          "sha256": "27300bf2884574955a902c78bb00ac3a2857bab709706d823dedaf7b4294f11f",
+          "pages": [
+            20,
+            21
+          ]
+        }
+      }
+    },
+    "P3C": {
+      "model": "P3C",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        260
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          260
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 110,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET",
+        "BVOH",
+        "PCTG",
+        "EVA",
+        "PE",
+        "PP",
+        "PHA",
+        "HIPS",
+        "PAHT",
+        "PPA"
+      ],
+      "notes": [
+        "2.85 mm 耗材只允许使用手册指定的直通口。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/acd96ef25d6d47dcb45e89c0097367ca.pdf",
+          "name": "快速入门指南 - 拓竹 P3C.pdf",
+          "sha256": "25d7a3d067e3b2a770d1e8137d3f79a0df6fcdf768b833cb1c0114f5f3842c47",
+          "pages": [
+            33,
+            34
+          ]
+        }
+      }
+    },
+    "P2S": {
+      "model": "P2S",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 110,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET"
+      ],
+      "recommended_layer_nozzle_ratio": [
+        0.3,
+        0.7
+      ],
+      "notes": [],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ],
+        "recommended_layer_nozzle_ratio": [
+          "manual"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/ed65ec2d929242d181354e37b2775606.pdf",
+          "name": "快速入门指南 - P2S.pdf",
+          "sha256": "3aa3035b3585db69601377222eb687f6a9fb74b67d1010d303e0d69b639ffb51",
+          "pages": [
+            28,
+            29
+          ]
+        },
+        "manual": {
+          "url": "https://csm.bblcdn.cn/hub/79f028a6cf6f429b9f09ef91f41a85c3.pdf",
+          "name": "3D 打印用户手册 - P2S.pdf",
+          "sha256": "b35f7762aa5c2dd6a992a66f5e5557e4a68873447bc899383b87a7ce5c1fc242",
+          "pages": [
+            43
+          ]
+        }
+      }
+    },
+    "P1S": {
+      "model": "P1S",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 100,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET"
+      ],
+      "notes": [
+        "原装喷嘴不推荐碳纤或玻纤增强耗材。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/d54fb50f67c04116a0e610f4befe37c1.pdf",
+          "name": "快速入门指南 - P1S AMS 2 Pro Combo.pdf",
+          "sha256": "19beb7f751335b74c591f127f3c49ee6bb78a8a24f86a2794a95a9e89f37392c",
+          "pages": [
+            27,
+            28
+          ]
+        }
+      }
+    },
+    "P1P": {
+      "model": "P1P",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 100,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA",
+        "ABS",
+        "ASA",
+        "PC",
+        "PA",
+        "PET"
+      ],
+      "notes": [
+        "原装喷嘴不推荐碳纤或玻纤增强耗材。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/default/8483b37a83ff41a98966c7fbffbd91b6.pdf",
+          "name": "快速入门指南 - P1P.pdf",
+          "sha256": "c60fa3ede237aa4a7eddf802049daf7345e04ee12a2d29c87737828c0a631752",
+          "pages": [
+            13
+          ]
+        }
+      }
+    },
+    "A2L": {
+      "model": "A2L",
+      "technology": "fdm",
+      "build_mm": [
+        330,
+        320,
+        325
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          330,
+          320,
+          325
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 80,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA"
+      ],
+      "notes": [
+        "PLA-CF、PETG-CF 需换硬化钢喷嘴。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "manual"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/244823e84b5749c6be281a71444fffd6.pdf",
+          "name": "快速入门指南 - A2L.pdf",
+          "sha256": "4bab00cb47758a3ae619a8e9c76d691ef87081c2017de0d2ae686a00258ea89a",
+          "pages": [
+            38,
+            39
+          ]
+        },
+        "manual": {
+          "url": "https://csm.bblcdn.cn/hub/bd6ac4bbe4364f0f9041d5025ae97069.pdf",
+          "name": "3D 打印用户手册 - A2L.pdf",
+          "sha256": "96e92a70aedb8bc4f17cb7dca749e999b1dbbca5024ace26b7165cd03f6c67a2",
+          "pages": [
+            15,
+            97,
+            99,
+            100
+          ]
+        }
+      }
+    },
+    "A1": {
+      "model": "A1",
+      "technology": "fdm",
+      "build_mm": [
+        256,
+        256,
+        256
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          256,
+          256,
+          256
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 100,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA"
+      ],
+      "notes": [
+        "手册不推荐 ABS、ASA、PC、PA、PET 和增强材料。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/ac08d9333ab14e7ca825ec370bf1a9fa.pdf",
+          "name": "快速入门指南 - A1.pdf",
+          "sha256": "d8ee9633572ea0c6f5634d0241db16e6a76437486d11d50bc63f3e672406d82d",
+          "pages": [
+            10
+          ]
+        }
+      }
+    },
+    "A1 mini": {
+      "model": "A1 mini",
+      "technology": "fdm",
+      "build_mm": [
+        180,
+        180,
+        180
+      ],
+      "default_mode": "single",
+      "build_modes_mm": {
+        "single": [
+          180,
+          180,
+          180
+        ]
+      },
+      "nozzle_mm": 0.4,
+      "supported_nozzles_mm": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "max_nozzle_c": 300,
+      "max_bed_c": 80,
+      "materials": [
+        "PLA",
+        "PETG",
+        "TPU",
+        "PVA"
+      ],
+      "notes": [
+        "手册不推荐 ABS、ASA、PC、PA、PET 和增强材料。"
+      ],
+      "evidence": {
+        "technology": [
+          "table"
+        ],
+        "build_mm": [
+          "table"
+        ],
+        "build_modes_mm": [
+          "table"
+        ],
+        "nozzle_mm": [
+          "table"
+        ],
+        "supported_nozzles_mm": [
+          "table"
+        ],
+        "max_nozzle_c": [
+          "table"
+        ],
+        "max_bed_c": [
+          "table"
+        ],
+        "materials": [
+          "table"
+        ]
+      },
+      "sources": {
+        "table": {
+          "url": "https://csm.bblcdn.cn/hub/default/cb212456f3a1401e994346dfff28db28.pdf",
+          "name": "快速入门指南 - A1 mini.pdf",
+          "sha256": "d43d53c94cd7b41e863222b7bcea14fcc2c6b3bffc013e94298f40b261c679be",
+          "pages": [
+            14
+          ]
+        }
+      }
+    }
+  }
+}

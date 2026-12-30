@@ -1,0 +1,313 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>装配公差标定 · SimpleCAM</title>
+<style>
+:root{--paper:#f5f7f8;--ink:#142c49;--blue:#1b55c9;--dim:#536982;--line:#d3dee7;--green:#086553;--orange:#a84412;font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}h1{font-size:clamp(25px,2.3vw,34px);line-height:1.35;letter-spacing:-.04em}p{line-height:1.75;color:var(--dim)}
+button,select,input,a{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0}button:hover,a:hover{color:var(--blue)}button:disabled{cursor:default;opacity:.55}
+a{color:var(--blue);text-underline-offset:4px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #638af2;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{width:min(1210px,94vw);margin:auto}.bar,.line,.steps,.actions,.row,.tabs,.subtitle,nav,.tabs button{display:flex;align-items:center}.bar,.actions,.line,.subtitle{justify-content:space-between;gap:12px}.bar{min-height:72px}.home{display:flex;align-items:center;gap:9px;font:bold 20px Arial;letter-spacing:-.5px}.home svg{width:34px}.home span{margin-left:13px;font:500 15px "Microsoft YaHei";padding-left:19px;border-left:1px solid var(--line)}nav{gap:19px;font-size:14px}#saveflag{color:var(--green);font-size:13px}
+.steps{margin:24px 0;gap:14px}.steps button{text-align:left;flex:1;padding:7px 0 12px;border-bottom:3px solid var(--line);font-weight:bold;color:var(--dim)}.steps .active{border-color:var(--blue);color:var(--blue)}.steps .done{border-color:#429588;color:var(--green)}.steps button i{font:600 14px Arial;display:inline-block;margin-right:8px}
+article{display:grid;grid-template-columns:1.12fr 1fr;min-height:596px;background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+figure{display:flex;flex-direction:column;position:relative;background:#e3ecfa;margin:0;isolation:isolate;padding:26px 32px 30px;min-width:0}
+figure:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#92a8cc 0.9px,transparent 1px);background-size:18px 18px;opacity:.42;z-index:-1}
+.subtitle{font-size:14px;font-weight:bold;color:#254e84}.subtitle span{font-size:13px;font-weight:400}.diagram{display:grid;place-items:center;flex:1}.diagram svg{width:100%;max-height:455px;display:block;overflow:visible}figcaption{background:#f6faffdd;padding:14px 18px;border-left:3px solid #3065c7;font-size:14px;line-height:1.75;border-radius:0 8px 8px 0}
+section{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:18px;min-width:0}.sub{margin-top:8px}.actions{margin-top:auto;padding-top:8px;font-weight:600;flex-wrap:wrap}.primary{background:var(--blue);color:white;padding:14px 23px;min-height:48px;border-radius:10px;display:inline-flex;align-items:center;gap:22px;justify-content:center;font-weight:600}.primary:hover{color:white;background:#14449c}.secondary{color:var(--dim);padding:10px 0}.pill{font-weight:bold;color:var(--green)}.row{gap:10px;flex-wrap:wrap}.tabs{gap:5px;padding:4px;border-radius:10px;background:#ebf0f5;flex-wrap:wrap}.tabs button{justify-content:center;gap:8px;flex:1;min-height:38px;padding:5px 8px;border-radius:7px;white-space:nowrap;font-weight:bold;font-size:14px}.tabs button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #13254821}.dots{font:10px Arial;letter-spacing:1px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;font-size:14px;color:var(--dim)}.spec b{font-weight:600;color:var(--ink)}.files{border-block:1px solid var(--line);padding:14px 0;display:grid;gap:12px}.files a{overflow-wrap:anywhere}.files span{color:var(--dim);font-size:13px}.notice{font-size:14px;color:#854014;background:#fff4e6;padding:12px 14px;border-radius:9px;line-height:1.65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}input,select{width:100%;border:1px solid #b5c7d6;background:#fff;border-radius:8px;padding:10px 11px;font-size:16px;min-width:0}input[type=checkbox]{width:17px;height:17px;margin:3px 0;accent-color:var(--blue);flex:none}label{line-height:1.5;font-size:14px;font-weight:600;min-width:0}label>input,label>select{display:block;margin-top:6px}input::placeholder{color:#73869b}label.check{display:flex;align-items:start;gap:10px;font-weight:400}.checks{display:grid;gap:10px}.caption,small{font-size:13px;color:var(--dim);font-weight:400}.reading{position:relative}.reading input{padding-right:43px;font-size:18px;font-weight:600}.reading em{position:absolute;right:11px;bottom:11px;font-style:normal;font-weight:400;color:var(--dim);font-size:13px}.reading:focus-within{color:var(--blue)}.reading:focus-within input{outline:2px solid var(--blue);outline-offset:0}.bad{background:#fff2ed;border-color:#bd3e1b}
+.summary{background:#e8f6f1;padding:10px 14px;border-radius:8px;color:#075e4d;font-size:14px;line-height:1.6}.legend{color:var(--dim);font-size:14px;line-height:1.8}.question{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:8px}.choice{display:flex;gap:4px}.choice button{font-size:13px;flex:1;padding:10px 3px;white-space:nowrap;border-radius:7px;border:1px solid var(--line);background:white}.choice button[aria-pressed=true]{color:white;background:#2255ad;border-color:#2255ad}.question.on>strong{color:var(--blue)}.testlist{display:grid;gap:10px}.tight{line-height:1.6;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--dim)}#error{color:#a62910;line-height:1.6;font-weight:bold}#error:empty{display:none}footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;color:var(--dim);padding:20px 0 32px;font-size:13px}details{line-height:1.7;font-size:14px}summary{cursor:pointer;color:var(--blue);font-weight:600}.footnote{margin-top:10px;color:var(--dim)}
+@media(max-width:910px){.bar{flex-wrap:wrap;padding:10px 0}article{grid-template-columns:1fr 1.16fr}figure{padding:24px 16px}.home span{display:none}section{padding:23px;gap:15px}.question{grid-template-columns:72px 1fr}.steps{gap:9px}.steps button{font-size:14px}.steps button i{display:none}}
+@media(max-width:740px){:root{font-size:14px}.bar,main{width:94vw}.bar{min-height:54px;gap:7px}.home{font-size:17px}.home svg{width:26px}nav{gap:11px;font-size:13px}nav #saveflag{display:none}.steps{margin:10px 0;gap:6px}.steps button{font-size:12px;padding:8px 0;text-align:center}article{display:block;border-radius:14px}figure{padding:14px}.subtitle{font-size:13px}.diagram svg{height:232px}.measuring .diagram svg{height:204px}figcaption{padding:9px 10px;font-size:13px;line-height:1.5}section{padding:20px 16px;gap:14px}.tabs button{padding:5px;min-height:35px}.grid{gap:11px}.row{gap:8px}.spec{font-size:13px;gap:7px}.caption{font-size:12px}.files .line{align-items:start;flex-direction:column;gap:4px}.primary{padding:12px 17px;gap:13px}.reading input{font-size:16px}.choice button{font-size:12px}.question{grid-template-columns:68px 1fr}.summary{font-size:13px}footer{gap:12px}.notice{font-size:13px}h1{font-size:23px}.guide .diagram svg{height:190px}.tabs{gap:2px}}
+</style></head>
+<body><header><div class="bar"><button class="home" id="home"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1950ba" d="M3 3h5v9h17V3h5v14H8v8l5 5v3L3 28Z"/><path fill="#5588ee" d="M19 10h5v11l-6 7v-5l1-2z"/><path stroke="#fff" d="M12 12v3m4-3v2m4-2v3"/></svg>SimpleCAM<span>装配公差标定</span></button><nav><span id="saveflag"></span><button id="restore">导入记录</button><button id="backup">保存草稿</button></nav></div></header>
+<main><div class="steps" id="steps"></div><article id="app"></article>
+<footer><span id="foot"></span><button id="new">另起一盘</button></footer></main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script id="data" type="application/json">@@KIT@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), kit=JSON.parse($('data').textContent), S=kit.specimens, M=kit.measures, T=kit.tests, K='simplecam-form-'+kit.kit_sha256;
+const esc=x=>String(x??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const axes=['X','Y'], modes={blocked:'进不去',tight:'偏紧',smooth:'顺滑',loose:'明显晃'}, kinds=[...new Set(M.map(x=>x.part))];
+const labels=['打印','准备','测尺寸','试装','导出'], pNames=Object.keys(kit.profiles), shapes=kit.layout.parts;
+const empty=()=>({profile:pNames[0],run_id:'R'+new Date().toISOString().replace(/\D/g,'').slice(0,17),samples:S.map(id=>({id,mm:{},fits:{}})),step:0,group:0,part:0});
+let d=empty(),loc=true;
+function load(x){
+ if(!x||x.kit_sha256!==kit.kit_sha256||!pNames.includes(x.profile)||!Array.isArray(x.samples)||x.samples.length!==S.length)throw Error('这份记录与当前试片不匹配。');
+ if(typeof x.run_id!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(x.run_id)||x.origin!=='observed'||!['draft','complete'].includes(x.state)||x.schema!=='simplecam.measurements/1'||x.slice_sha256!==kit.profiles[x.profile].slice_sha256)throw Error('需要同版试片网页导出的人工记录。');
+ S.forEach((id,i)=>{const a=x.samples[i];if(a.id!==id||!a.mm||!a.fits||Object.keys(a.mm).some(k=>!M.some(m=>m.id===k))||Object.keys(a.fits).some(k=>!T.some(t=>t.id===k)))throw Error('分组或项目不匹配。')});
+ for(const k of ['step','group','part'])if(!Number.isInteger(x[k])||x[k]<0||x[k]>={step:5,group:S.length,part:kinds.length}[k])throw Error('记录不完整。');
+ d=x;
+}
+try{let old=localStorage.getItem(K);if(old)load(JSON.parse(old))}catch(e){loc=false}
+const prof=()=>kit.profiles[d.profile],sample=()=>d.samples[d.group],geo=(letter,i=d.group)=>shapes.find(x=>x.type===letter&&String(x.group)===S[i]);
+function collect(state){return {...d,kit_sha256:kit.kit_sha256,schema:'simplecam.measurements/1',origin:'observed',slice_sha256:prof().slice_sha256,state}}
+function save(){
+ try{localStorage.setItem(K,JSON.stringify(collect('draft')));loc=true}catch{loc=false}
+ $('saveflag').textContent=loc?'已存本机':'请下载草稿';
+ const total=S.length*(M.length+T.length),n=d.samples.reduce((n,x)=>n+M.filter(m=>typeof x.mm[m.id]==='number').length+T.filter(t=>Object.hasOwn(modes,x.fits[t.id])).length,0);
+ $('foot').textContent=(loc?'已存本机':'此浏览器无法自动保存，请下载草稿')+'　'+n+' / '+total+' 项　·　'+prof().model+'　'+prof().material+'　·　'+d.run_id;
+}
+function download(state){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(collect(state),null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='SimpleCAM-'+(state==='complete'?'测量结果':'草稿')+'-'+prof().material+'-'+String(d.run_id).replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+function confirmation(){return !d.samples.some(x=>Object.keys(x.mm).length||Object.keys(x.fits).length)&&!d.lot||confirm('当前记录将被替换。若尚未备份，请先取消并保存草稿。继续吗？')}
+$('restore').onclick=()=>$('file').click();$('backup').onclick=()=>download('draft');$('home').onclick=()=>go(0);$('new').onclick=()=>{if(confirmation()){d=empty();go(0)}};
+$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>120000)throw Error('文件过大');const x=JSON.parse(await f.text());if(confirmation()){load(x);render()}}catch(ex){alert('导入失败。'+ex.message)}finally{e.target.value=''}};
+const mm=n=>(+n).toFixed(2),fmt=n=>(+n).toFixed(3),btn=(s,action,cls='')=>'<button class="'+cls+'" data-go="'+action+'">'+s+'</button>';
+function head(title,desc=''){return '<div><h1>'+esc(title)+'</h1>'+(desc?'<p class="sub">'+desc+'</p>':'')+'</div>'}
+function frame(title,diagram,hint,right,meta=''){
+ $('app').innerHTML='<figure><div class="subtitle">'+esc(title)+'<span>'+esc(meta)+'</span></div><div id="drawing" class="diagram">'+diagram+'</div><figcaption id="hint">'+hint+'</figcaption></figure><section>'+right+'</section>';
+}
+function bottom(label,back='上一步'){return '<div id="error" role="alert"></div><div class="actions">'+btn('‹ '+back,'back','secondary')+btn(label+'　→','next','primary')+'</div>'}
+function tabs(type,items,sel){return '<div class="tabs">'+items.map((x,i)=>'<button data-'+type+'="'+i+'" aria-pressed="'+(sel===i)+'">'+x+'</button>').join('')+'</div>'}
+function groups(){return tabs('group',S.map((s,i)=>'<span aria-hidden="true" class="dots">'+'●'.repeat(i+1)+'</span> 第 '+esc(s)+' 组'),d.group)}
+
+// Draw from the same local centres and diameters as the printing job.
+function svg(body,label){return '<svg viewBox="0 0 530 420" role="img" aria-label="'+esc(label)+'"><defs><linearGradient id="metal" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d4ff"/></linearGradient><linearGradient id="side"><stop stop-color="#254896"/><stop offset=".5" stop-color="#739bef"/><stop offset="1" stop-color="#325bb7"/></linearGradient><radialGradient id="bowl"><stop stop-color="#aec9f7"/><stop offset="1" stop-color="#597bb9"/></radialGradient><marker id="tip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#cb490d"/></marker></defs>'+body+'</svg>'}
+const line=(x1,y1,x2,y2,c='#496da0',extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-width="1.8" stroke="'+c+'" '+extra+'/>',
+ txt=(x,y,s,sz=16,c='#214575',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+sz+'" font-weight="600" text-anchor="'+anchor+'">'+esc(s)+'</text>',
+ disc=(x,y,r,c,outline='none',sw=.22)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+outline+'" stroke-width="'+sw+'" fill="'+c+'"/>',
+ arrow=(x,y,x2,y2)=>line(x,y,x2,y2,'#cb490d','marker-end="url(#tip)"'),
+ mark=(x,y,l)=>disc(x,y,16,'#183e7d')+txt(x,y+6,l,17,'white');
+function shape(g,x,y,s,mode=true,index=-1){
+ const [w,h]=g.size_mm,depth=mode?g.thickness_mm*.77:0;
+ const rect=(dy,color,sc='none')=>'<rect x="0" y="'+dy+'" width="'+w+'" height="'+h+'" rx="'+g.corner_mm+'" fill="'+color+'" stroke="'+sc+'" stroke-width=".18"/>';
+ let z=mode?rect(depth+1.3,'#a7bbd8'):'';if(mode)for(let i=depth;i>0;i-=.2)z+=rect(i,'url(#side)');
+ z+=rect(0,'url(#metal)','#5181cf');
+ for(const [a,b] of g.dots_mm)z+=disc(a,h-b,g.dot_diameter_mm/2,'#466391','#dfefff')+disc(a,h-b+.23,g.dot_diameter_mm/2-.21,'#7797c9');
+ g.centers_mm.forEach(([a,v],i)=>{
+  const b=h-v,r=g.diameters_mm[i]/2,p=g.feature==='pin',up=p&&mode?g.pin_height_mm*.66:0;
+  if(p){for(let j=0;j<up;j+=.18)z+=disc(a,b-j,r,'url(#side)');z+=disc(a,b-up,r,'#2d64d5','#103c91')+disc(a,b-up,r-.24,'#80afff','#d0e7ff',.12)}
+  else{z+=disc(a,b,r,'#163977','#8daede');if(mode)z+=disc(a,b+.45,r-.55,'url(#bowl)');else z+=disc(a,b,r-.18,'#eef6ff')}
+  if(index===i)z+=disc(a,b-up,r+.47,'none','#de560f',.44);
+ });
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'+z+'</g>'
+}
+function kitView(){
+ let v='';
+ const a=geo('A').size_mm,b=geo('B').size_mm,c=geo('C').size_mm,d=geo('D').size_mm;
+ const height=Math.max(a[1],b[1],d[1]),width=Math.max(c[0],a[0]+b[0]+d[0]+16);
+ const scale=Math.min(330/width,348/(height+8+c[1])),left=265-scale*width/2;
+ for(const k of kinds){
+ const g=geo(k),x=left+(k==='B'?a[0]+8:k==='D'?a[0]+b[0]+16:0)*scale;
+ const y=378-((k==='C'?height+8:0)+g.size_mm[1])*scale;
+ v+=shape(g,x,y,scale);
+ const near=k==='A'||k==='C',xx=near?x-5:x+g.size_mm[0]*scale+5;
+ const py=y+g.size_mm[1]*scale*(k==='B'?.22:k==='D'?.42:.48),px=xx+(near?-40:40);
+ v+=line(px,py,xx,py)+mark(px,py,k);
+ }
+ return svg(v,'同一组试片。A 双孔、B 双销、C 阶梯孔、D 单销。')
+}
+function groupsView(){
+ const n=kit.layout.bed_mm[0],m=kit.layout.bed_mm[1],s=Math.min(376/n,376/m);
+ const left=(530-n*s)/2,bottom=202+m*s/2;
+ let v='<rect x="'+left+'" y="'+(bottom-m*s)+'" width="'+n*s+'" height="'+m*s+'"  rx="14" fill="#27528d"/>';
+ for(let i=0;i<S.length;i++){
+ const g=geo('A',i);
+ for(const a of shapes.filter(x=>String(x.group)===S[i])){
+ v+=shape(a,left+a.origin_mm[0]*s,bottom-(a.origin_mm[1]+a.size_mm[1])*s,s,false)}
+ v+=txt(left+(g.origin_mm[0]+g.size_mm[0]*2+9)*s,bottom-(g.origin_mm[1]+g.size_mm[1]*.75)*s,'●'.repeat(i+1),12,'white','start')
+ }
+ return svg(v+txt(265,413,'机器正面 · 靠近你的一侧',16),'摆盘位置和凹点组号')
+}
+function measurement(m){
+ const g=geo(m.part),[w,h]=g.size_mm, s=Math.min(425/w,330/h,11),x=265-w*s/2,y=210-h*s/2;
+ const pitch=!!m.ends,idx=m.index??0,c=g.centers_mm[idx],a=x+c[0]*s,b=y+(h-c[1])*s,r=g.diameters_mm[idx]*s/2;
+ const hole=g.feature==='hole',hor=m.direction==='X',col='#cb490d',guide='stroke-dasharray="4 4"';
+ let v=shape(g,x,y,s,false,idx);
+ if(pitch){
+  const top=y+(h-g.centers_mm[1][1])*s-r,bot=b+r;
+  v+=disc(a,top+r,r+3,'none',col,2.6)+line(a,top,410,top,col,guide)+line(a,bot,410,bot,col,guide)+line(395,top,395,bot,col,'marker-end="url(#tip)" marker-start="url(#tip)"');
+  v+=txt(423,199,'外跨',17,col,'start')+txt(423,223,'Y',16,col,'start');
+ }else if(hor){
+  v+=hole?arrow(a,b,a-r,b)+arrow(a,b,a+r,b):arrow(a-r-45,b,a-r,b)+arrow(a+r+45,b,a+r,b);
+  v+=line(a-r,b,a-r,b-64,col,guide)+line(a+r,b,a+r,b-64,col,guide)+line(a-r,b-62,a+r,b-62,col);
+  v+=txt(a,b-70,'左右 · X',18,col)
+ }else{
+  v+=hole?arrow(a,b,a,b-r)+arrow(a,b,a,b+r):arrow(a,b-r-45,a,b-r)+arrow(a,b+r+45,a,b+r);
+  const bx=a>330?a-78:a+78;
+  v+=line(a,b-r,bx,b-r,col,guide)+line(a,b+r,bx,b+r,col,guide)+line(bx,b-r,bx,b+r,col);
+  v+=w>h?txt(a,b+86,'上下 · Y',20,col):txt(bx+(a>330?-10:10),b+6,'上下 · Y',19,col,a>330?'end':'start')
+ }
+ if(w<h&&!pitch){
+   const ox=hor?370:55,oy=hor?264:242, cx=ox+46;
+   const block=(xx,yy,width,height,c)=>'<rect x="'+xx+'" y="'+yy+'" width="'+width+'" height="'+height+'" rx="2" fill="'+c+'"/>';
+   const metal='#496487',edge='#20457e';
+   if(hole){
+     v+=block(ox-11,oy,22,46,edge)+block(ox+81,oy,22,46,edge)+block(ox+11,oy+10,8,52,metal)+block(ox+73,oy+10,8,52,metal);
+     v+=arrow(cx,oy+28,ox+19,oy+28)+arrow(cx,oy+28,ox+73,oy+28);
+   }else{
+     v+=block(ox+24,oy,44,46,edge)+block(ox+15,oy+10,9,52,metal)+block(ox+68,oy+10,9,52,metal);
+     v+=arrow(ox-8,oy+28,ox+15,oy+28)+arrow(ox+100,oy+28,ox+77,oy+28);
+   }
+   v+=txt(cx,oy+87,hole?'向外张开':'向内轻夹',17,col)
+ }
+ v+=mark(55,48,m.part)+txt(55,87,hole?'内量爪':'外量爪',15);
+ v+=txt(55,377,'凹点',15)+line(76,372,x+g.dots_mm[0][0]*s-10,y+(h-g.dots_mm[0][1])*s);
+ return svg(v,'测量'+labelOf(m)+'。橙色箭头指向量爪接触面。')
+}
+function tryView(t){
+ const plate=geo(t.receiver),pin=geo(t.probe);
+ if(t.series==='pair'){
+ const [w,h]=plate.size_mm,[u,v]=pin.size_mm,s=Math.min(320/h,320/v,125/w,125/u);
+ const arcs=plate.centers_mm.map(([x,y],i)=>arrow(148+w*s/2+16,32+(h-y)*s,382-u*s/2-16,32+(v-pin.centers_mm[i][1])*s)).join('');
+ return svg(shape(plate,148-w*s/2,32,s,false)+shape(pin,382-u*s/2,32,s)+arcs+txt(265,368,'两孔对齐',16)+txt(148,400,t.receiver+' 孔板')+txt(382,400,t.probe+' 销板'),'A 与 B 双孔双销同步套入')}
+ const s=Math.min(454/plate.size_mm[0],97/plate.size_mm[1]),x=265-s*plate.size_mm[0]/2,a=x+plate.centers_mm[t.index][0]*s;
+ const ps=Math.min(150/pin.size_mm[1],90/pin.size_mm[0]);
+ let v=shape(plate,x,257,s,false,t.index)+shape(pin,a-pin.centers_mm[0][0]*ps,27,ps)+arrow(a,185,a,257+(plate.size_mm[1]-plate.centers_mm[t.index][1])*s-22);
+ plate.diameters_mm.forEach((z,i)=>v+=txt(x+plate.centers_mm[i][0]*s,389,mm(z),16,i===t.index?'#a63c10':'#244674'));
+ return svg(v+txt(a>270?63:288,100,'将销朝下',18,'#183e7d','start')+txt(a>270?63:288,129,'从大孔向小孔试',16,'#183e7d','start'),'单销与阶梯孔对应位置')
+}
+function labelOf(m){
+ if(m.ends)return '两'+(m.kind==='bore_pitch'?'孔':'销')+'外跨距';
+ const n=geo(m.part).centers_mm.length;
+ return (n>2?'第 '+(m.index+1)+' 孔':n===1?'单销':(m.index===0?'近点':'远点')+(m.kind==='pin'?'销':'孔'))+' · '+m.direction
+}
+function printStep(){
+ const p=prof(),mat=p.material;
+ frame('每组四件，整盘 '+S.length+' 组',kitView(),'<b>按凹点数量分组。</b> 找到板端的圆形小凹点，每组各有 A 双孔板、B 双销板、C 阶梯孔板和 D 单销。',''+head('先打印一盘试片',esc(kit.guide||'选与目标零件同批的材料。不同材料分开打印、分开记录。'))+
+ tabs('profile',pNames.map(n=>esc(kit.profiles[n].display||((String(kit.profiles[n].profile_names?.filament_settings_id).includes('Generic')?'Generic ':'')+kit.profiles[n].material))),pNames.indexOf(d.profile))+
+ '<div class="spec"><b>'+esc(p.model)+'　·　'+esc(p.plate==='Textured PEI Plate'?'纹理 PEI 板':p.plate)+'</b><span>'+p.nozzle_mm+' mm 喷嘴</span><span>'+mm(p.layer_mm)+' mm 层高　·　'+(p.support?'有支撑':'无支撑')+'</span><b>'+mm(p.grams)+' g　约 '+Math.round(p.seconds/60)+' 分钟</b></div>'+
+ '<div class="files"><div class="line"><a href="./'+encodeURIComponent(p.project)+'" download>'+esc(p.project)+'</a><span>可编辑工程</span></div><div class="line"><a href="./'+encodeURIComponent(p.sliced)+'" download>'+esc(p.sliced)+'</a><span>已切片，先预览</span></div></div>'+
+ '<p class="tight">解压后用 '+esc(p.slicer||((p.profile_names?.generator||'').includes('BambuStudio')?'Bambu Studio':'对应切片软件'))+' 打开同目录文件。核对机型、板面和耗材，保持原摆放、比例与参数。先看预览，再自行开始打印。</p>'+
+ (p.note||d.profile!==pNames[0]?'<div class="notice">'+esc(p.note||'本材料会单独入库。不能将这次测量用在另一种材料上。')+'</div>':'')+
+ '<div class="actions">'+btn('看摆盘与准备工作　→','next','primary')+'<span class="caption">需一把适合小孔的游标或数显卡尺</span></div>',p.model+' · '+shapes.length+' 件')
+}
+const fields=[['device_id','设备编号','例如 1 号机，固定使用同一别名'],['lot','耗材批次','品牌、颜色和卷号'],['conditioning','材料与测量状态','干燥状态、冷却时长和室温'],['instrument','量具标识','卡尺型号或编号'],['resolution_mm','分辨率（mm）','最小显示步长'],['instrument_uncertainty_mm','误差上限 ±（mm）','以校准证书或量具规格为准']];
+const confirms=[['same_process','本盘采用所选设备、材料和原工艺，未改比例或排布。'],['cooled','试片全部冷却到室温，已按凹点分组。'],['as_printed','没有打磨、扩孔或修削测量面。'],['zeroed','量爪洁净，卡尺已归零。'],['inside_checked','量具适用于这些小孔，内外量爪能接触有效直壁。']];
+function setup(){
+ frame('整盘位置与组号',groupsView(),'以点数为准。<b>每个位置取一组</b>，不要用同一组代替其他组。量前先归零。量爪若放不进小孔，请保存草稿，换合适的量具后再继续。',head('准备卡尺和试片',esc(prof().model+' · '+prof().material)+'。每一卷料用一个固定批次号。')+
+ '<div class="grid">'+fields.map(([key,name,hint],i)=>'<label class="'+(i===2||i===3?'wide':'')+'">'+name+'<input maxlength="120" data-meta="'+key+'" '+(i>3?'inputmode="decimal"':'')+' value="'+esc(d[key])+'" placeholder="'+esc(hint)+'"></label>').join('')+'</div>'+
+ '<div class="checks">'+confirms.map(([k,t])=>'<label class="check"><input type="checkbox" data-meta="'+k+'" '+(d[k]===true?'checked':'')+'>'+t+'</label>').join('')+'</div>'+bottom('开始测量'),'打印床俯视图')
+}
+function parseNum(x){let a=String(x).trim().replace(/[,，]/g,'.');return /^(?:\d+\.?\d*|\.\d+)$/.test(a)&&Number.isFinite(+a)?+a:x}
+function calc(m,g){
+ const v=g.mm[m.id];
+ if(!Number.isFinite(v))return null;if(!m.ends)return v;
+ let [a,b]=m.ends.map(k=>g.mm[k]);return [a,b].every(Number.isFinite)?v-(a+b)/2:null
+}
+function badReading(m,g){
+ let x=g.mm[m.id],v=calc(m,g),r=d.resolution_mm;
+ if(typeof x!=='number'||x<=0)return '请输入正数，单位 mm。';
+ if(typeof r==='number'&&r>0&&Math.abs(x/r-Math.round(x/r))>1e-5)return '读数与卡尺分辨率不符。';
+ if(v===null)return '请先量好两个 Y 向直径。';
+ if(Math.abs(v-m.nominal_mm)>m.review_mm+1e-9)return '超出试片复核范围。请检查单位、量爪位置和组号，保留异常件。';
+ return ''
+}
+function guide(m){
+ const h=m.kind.startsWith('bore'),y=m.direction==='Y';
+ return m.ends?(h?'用内量爪各伸入一个孔，轻轻张开到两孔最远的内壁。':'外量爪分别贴在两个销最远的外侧。')+'<b>填卡尺原始跨距</b>，页面会减去两端半径。不要填中心距。':
+ (h?'内量爪轻触孔壁，沿指定方向轻移，找经过圆心的最大读数。':'用外量爪轻夹销的中段，避开顶端和根部。')+'<b>沿'+(y?'上下 Y':'左右 X')+' 测量。</b> 避开孔口、首层和印痕。'
+}
+function showMeasure(m){
+ $('drawing').innerHTML=measurement(m);
+ $('hint').innerHTML=guide(m)
+}
+const groupFeatures=()=>M.filter(m=>m.part===kinds[d.part]);
+function refresh(){
+ let arr=groupFeatures(),g=sample(),p=arr.find(m=>m.ends),value=p&&calc(p,g);
+ for(const m of arr){const field=$('v'+m.id);field.classList.toggle('bad',field.value!==''&&!!badReading(m,g))}
+ const x=arr.filter(m=>!badReading(m,g)).length;
+ $('calc').textContent=(p&&value!=null?'中心距 '+fmt(value)+' mm　':'')+x+' / '+arr.length+' 项已记录';
+}
+function measure(){
+ const k=kinds[d.part],arr=groupFeatures(),g=sample(),first=arr.find(x=>badReading(x,g))||arr[0],long=arr.length>2;
+ const h=long?'“近点”指靠近凹点的一端。各测左右、上下两个方向。':geo(k).centers_mm.length>1?'从凹点一端起数，只量图中圈出的孔。':'沿两个方向测量，保持量爪与圆销轴线垂直。';
+ frame('选择输入框查看量法',measurement(first),guide(first),
+ groups()+tabs('part',kinds.map(k=>k+' '+esc(kit.names[k])),d.part)+head(k+'　'+kit.names[k],h)+
+ '<div class="grid">'+arr.map(m=>'<label class="reading '+(m.ends?'wide':'')+'">'+labelOf(m)+'<input id="v'+m.id+'" data-id="'+m.id+'" inputmode="decimal" maxlength="9" autocomplete="off" value="'+esc(g.mm[m.id])+'"><em>mm</em></label>').join('')+'</div>'+
+ '<div id="calc" class="summary" aria-live="polite"></div>'+bottom(d.part===kinds.length-1?'试装这一组':'下一件'),
+ '第 '+S[d.group]+' 组 · 俯视');
+ refresh();
+}
+function pickTest(t){
+ $('drawing').innerHTML=tryView(t);
+ $('hint').innerHTML=t.series==='pair'?'同组 A、B 凹点端对齐。<b>两个销同时入孔</b>，不要只试一侧。套好后直线拔出。':'从远离凹点的大孔开始，向小孔逐档试。<b>遇阻即停</b>，不要硬压或旋拧。图中数字是孔的标称直径。';
+ document.querySelectorAll('.question').forEach(r=>r.classList.toggle('on',r.dataset.test===t.id));
+}
+function trial(){
+ const g=sample(),t=T.find(t=>!Object.hasOwn(modes,g.fits[t.id]))||T[0];
+ frame('轻试，不用力压入','','',groups()+head('记录装配手感','轻推不入就选“进不去”。需要用力才能滑动选“偏紧”。能轻松进退且无明显晃动选“顺滑”。')+
+ '<div class="testlist">'+T.map(t=>'<div class="question" data-test="'+t.id+'"><strong>'+(t.series==='pair'?'双销同入':'Ø '+mm(geo(t.receiver).diameters_mm[t.index]))+'</strong><div class="choice">'+Object.entries(modes).map(([key,value])=>'<button data-choice="'+key+'" aria-pressed="'+(g.fits[t.id]===key)+'">'+value+'</button>').join('')+'</div></div>').join('')+'</div>'+
+ '<div class="caption">点选孔径可切换示意图。无法判断时，保留草稿，勿猜测。</div>'+bottom(d.group<S.length-1?'下一组测量':'查看结果'),'第 '+S[d.group]+' 组');
+ pickTest(t)
+}
+function mistakes(){
+ if(fields.some(([k],i)=>i<=3?(typeof d[k]!=='string'||!d[k].trim()||d[k].trim().length>120):typeof d[k]!=='number'||d[k]<=0||d[k]>1)||d.instrument_uncertainty_mm<d.resolution_mm/2||confirms.some(([k])=>d[k]!==true))
+ return {step:1,msg:'请填完整工艺与量具信息，确认五项准备条件。误差上限需包含读数误差，至少为分辨率的一半。'};
+ for(let i=0;i<S.length;i++){
+  let g=d.samples[i];
+  for(let m of M){let why=badReading(m,g);if(why)return {step:2,group:i,part:kinds.indexOf(m.part),msg:'第 '+S[i]+' 组 '+m.part+'　'+labelOf(m)+'。'+why}}
+  if(T.some(t=>!Object.hasOwn(modes,g.fits[t.id])))return{step:3,group:i,msg:'第 '+S[i]+' 组还有试装结果未填。'}
+ }
+ return null
+}
+function finish(){
+ const issue=mistakes();
+ const ladder=T.filter(t=>t.series==='ladder'),consistent=ladder.filter(t=>d.samples.every(s=>s.fits[t.id]==='smooth'));
+ const skew=d.samples.some(g=>ladder.some((t,i)=>i&&Object.keys(modes).indexOf(g.fits[t.id])>Object.keys(modes).indexOf(g.fits[ladder[i-1].id])));
+ let table='<table><thead><tr><th>测项 / mm</th>'+S.map(s=>'<th>'+s+' 组</th>').join('')+'</tr></thead><tbody>';
+ for(let m of M.filter(m=>m.ends))table+='<tr><td>'+m.part+' 中心距</td>'+d.samples.map(g=>'<td>'+(calc(m,g)===null?'—':fmt(calc(m,g)))+'</td>').join('')+'</tr>';
+ table+='<tr><td>双销试装</td>'+d.samples.map(g=>'<td>'+esc(modes[g.fits.twins]||'—')+'</td>').join('')+'</tr></tbody></table>';
+ let caption=issue?'可保存草稿，补齐后再交给 SimpleCAM。':'<b>只需回传一个 JSON 文件。</b> 请将测量结果发回此对话。不需要上传工程或重新输入读数。';
+ let part=issue?'<div class="notice">'+esc(issue.msg)+'</div>':('<div class="summary">各组均顺滑的名义直径差　'+(consistent.map(t=>mm(t.clearance_mm)+' mm').join('、')||'暂无共同档位')+'</div>'+
+ (skew||d.samples.some(g=>g.fits.twins!=='smooth')?'<div class="notice">双销配合或孔径顺序出现待核项。请复查原始状态，若属实请保留记录。</div>':''));
+ frame('保留试片，方便复查',kitView(),caption,head(issue?'还有项目待补':'测量记录已齐',esc(prof().model+' · '+prof().material+' · '+(d.lot||'批次待填')))+table+part+
+ '<p class="tight">同一盘数据用于筛查，不能证明长期稳定性。页面不改机器设置。原始读数与试装结果会随文件一起导出。</p>'+
+ '<div id="error" role="alert"></div><div class="actions">'+btn('检查试装','back','secondary')+btn(issue?'返回补填':'导出测量结果 JSON',issue?'fix':'export','primary')+'</div>','单位 mm')
+}
+function go(step){d.step=Math.min(4,Math.max(0,step));render();window.scrollTo(0,0)}
+function render(){
+ $('steps').innerHTML=labels.map((s,i)=>'<button data-step="'+i+'" class="'+(i===d.step?'active':'')+'" '+(i===d.step?'aria-current="step"':'')+'><i>0'+(i+1)+'</i>'+s+'</button>').join('');
+ $('app').className=d.step===2?'measuring':d.step===1?'guide':'';
+ [printStep,setup,measure,trial,finish][d.step]();save()
+}
+function alertHere(text){$('error').textContent=text;$('error').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'),q=e.target.closest('.question');if(q&&!b)pickTest(T.find(t=>t.id===q.dataset.test));if(!b)return;
+ const a=b.dataset;
+ if('step'in a)go(+a.step);
+ if('profile'in a&&pNames[+a.profile]!==d.profile){
+  if(!confirmation())return;
+  d=empty();d.profile=pNames[+a.profile];render();
+ }
+ if('part'in a){d.part=+a.part;render()}
+ if('group'in a){d.group=+a.group;render()}
+ if('choice'in a){
+  const id=q.dataset.test;sample().fits[id]=a.choice;q.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+  pickTest(T.find(v=>!sample().fits[v.id])||T.find(v=>v.id===id));save();$('error').textContent=''
+ }
+ if(a.go==='next'){
+  if(d.step===1){const err=mistakes();if(err&&err.step===1)return alertHere(err.msg);d.part=0}
+  if(d.step===2){for(const m of groupFeatures()){let why=badReading(m,sample());if(why){$('v'+m.id).focus();return alertHere(labelOf(m)+'。'+why)}}if(d.part<kinds.length-1){d.part++;return go(2)}}
+  if(d.step===3){if(T.some(t=>!sample().fits[t.id]))return alertHere('请补齐本组试配结果。');if(d.group<S.length-1){d.group++;d.part=0;return go(2)}}
+  go(d.step+1)
+ }
+ if(a.go==='back'){
+  if(d.step===2&&d.part>0){d.part--;return go(2)}
+  if(d.step===2&&d.group>0){d.group--;return go(3)}
+  if(d.step===3)d.part=kinds.length-1;
+  go(d.step-1)
+ }
+ if(a.go==='fix'){let problem=mistakes();if(problem){d.group=problem.group||0;d.part=problem.part||0;go(problem.step);alertHere(problem.msg)}}
+ if(a.go==='export'&&!mistakes())download('complete')
+});
+document.addEventListener('focusin',e=>{let id=e.target.dataset.id;if(id)showMeasure(M.find(m=>m.id===id))});
+document.addEventListener('input',e=>{
+ const f=e.target,a=f.dataset;
+ if(a.meta)d[a.meta]=f.type==='checkbox'?f.checked:f.inputMode==='decimal'?parseNum(f.value):f.value.trim();
+ else if(a.id){sample().mm[a.id]=parseNum(f.value);refresh()}else return;
+ if($('error'))$('error').textContent='';save()
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.dataset.id){
+ const fields=Array.from(document.querySelectorAll('[data-id]')),n=fields.indexOf(e.target);
+ if(fields[n+1])fields[n+1].focus();else document.querySelector('[data-go=next]').click()
+ }
+});
+render();
+</script></body></html>

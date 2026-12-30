@@ -1,0 +1,22 @@
+{
+  "schema": "simplecam.case/1",
+  "project": "bench-fixture",
+  "revision": "concept",
+  "intent": "保留库存定位轴，设计可更换导套，沿轴线装入并在座端止退。",
+  "machine": {
+    "model": "P2S",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "tolerances": {"printed": 0.10, "stock": 0.05, "offset": 0.05}
+  },
+  "parts": [
+    {"id": "pin", "stock": true, "sku":"test-pin"},
+    {"id": "sleeve", "stock": false, "bounds_mm": [12,12,8], "material": "PETG",
+     "rotation": [[1,0,0],[0,1,0],[0,0,1]]}
+  ],
+  "fits": [
+    {"id": "seat", "kind": "locate", "model":"pair", "parts":["sleeve","pin"],
+     "values_mm":[4.8,5.0], "min_mm":0.05, "max_mm":0.60,
+     "parameter":{"part":"sleeve", "name":"bore", "index":0, "limits_mm":[4.6,5.6]}}
+  ]
+}

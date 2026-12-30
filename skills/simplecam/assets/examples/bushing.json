@@ -1,0 +1,274 @@
+{
+  "schema": "simplecam.case/1",
+  "project": "可换导套",
+  "revision": "initial",
+  "intent": "保持定位销不变，导套沿轴向套入，能够拆回。",
+  "machine": {
+    "model": "P2S",
+    "process": "fdm",
+    "mode": "single",
+    "build_mm": [
+      256,
+      256,
+      256
+    ],
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "inset_mm": 5,
+    "plate": "Textured PEI",
+    "tolerances": {
+      "printed": 0.1,
+      "stock": 0.05,
+      "offset": 0.05,
+      "face": 0.1
+    }
+  },
+  "brief": {
+    "split": "一根库存定位销与一个可换导套",
+    "pose": "孔轴竖直，底面贴床",
+    "sequence": "定位销固定，沿 Z 向下装入，向上取出",
+    "return_if": "间隙不足或超出允许松量时重设孔径"
+  },
+  "parts": [
+    {
+      "id": "pin",
+      "stock": true,
+      "sku": "PIN-5",
+      "matrix_mm": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sleeve",
+      "stock": false,
+      "matrix_mm": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotation": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "bounds_mm": [
+        14,
+        14,
+        8
+      ],
+      "material": "PETG"
+    }
+  ],
+  "fits": [
+    {
+      "id": "seat",
+      "kind": "locate",
+      "model": "pair",
+      "parts": [
+        "sleeve",
+        "pin"
+      ],
+      "values_mm": [
+        5.0,
+        5.0
+      ],
+      "min_mm": 0.05,
+      "max_mm": 0.6,
+      "features": [
+        {
+          "part": "sleeve",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "axis": "Z",
+          "span": "X",
+          "hole": true,
+          "mm": 5.0
+        },
+        {
+          "part": "pin",
+          "center": [
+            0,
+            0,
+            4
+          ],
+          "axis": "Z",
+          "span": "X",
+          "hole": false,
+          "mm": 5.0
+        }
+      ],
+      "parameter": {
+        "part": "sleeve",
+        "name": "bore",
+        "index": 0,
+        "limits_mm": [
+          4.6,
+          5.6
+        ]
+      }
+    }
+  ],
+  "closure": {"localcheck": {"parts": ["sleeve"], "grid": 16, "feature_scan": true}},
+  "required_fits": [
+    "seat"
+  ],
+  "assembly": {
+    "moves": [
+      {
+        "ids": [
+          "pin"
+        ],
+        "method": "base",
+        "waypoints_mm": {
+          "pin": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "ids": [
+          "sleeve"
+        ],
+        "method": "rigid",
+        "waypoints_mm": {
+          "sleeve": [
+            [
+              0,
+              0,
+              16
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    ],
+    "precedes": [
+      [
+        1,
+        2
+      ]
+    ],
+    "motions": [
+      {
+        "id": "remove",
+        "waypoints_mm": {
+          "sleeve": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "dfma": {
+    "drivers": [
+      {
+        "part": "sleeve",
+        "name": "bore",
+        "owner": "simplecad",
+        "auto": true,
+        "complete": true,
+        "limits_mm": [
+          4.6,
+          5.6
+        ],
+        "uses": [
+          {
+            "fit": "seat",
+            "feature": "cut",
+            "datum": "origin",
+            "surface": "entry"
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "cad": {
+      "provider": "simplecad",
+      "editable_parts": [
+        "sleeve"
+      ]
+    }
+  }
+}

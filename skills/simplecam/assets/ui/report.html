@@ -1,0 +1,61 @@
+<main class="report">
+  <div class="titleline">
+    <div><div class="caption" id="run"></div><h1 id="project"></h1></div>
+    <div class="status"><strong id="decision"></strong><span>仅供设计评审，不授权打印或实装</span></div>
+  </div>
+  <nav aria-label="报告内容">
+    <button aria-pressed="true" data-pane="review">检查结果</button>
+    <button aria-pressed="false" data-pane="compare">版本对照</button>
+    <button aria-pressed="false" data-pane="assembly">装配预演</button>
+  </nav>
+  <div class="workbench">
+    <aside class="paper">
+      <div class="paper-head">
+        <div class="caption" id="source"></div>
+        <h2 id="where"></h2>
+      </div>
+      <div id="scene">
+        <canvas tabindex="0" id="model" aria-label="装配坐标下的模型。拖动或使用方向键旋转，加减键缩放。"></canvas>
+        <div id="placeholder" hidden></div>
+      </div>
+      <div class="tools" id="tools">
+        <button type="button" id="focus" aria-pressed="false">单看选中件</button>
+        <button type="button" id="reset">复位</button>
+        <button type="button" id="smaller" aria-label="缩小">−</button>
+        <button type="button" id="bigger" aria-label="放大">+</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="readout"></div>
+    </aside>
+    <section id="review">
+      <div id="filters" role="group" aria-label="按状态筛选"></div>
+      <div class="query">
+        <select id="category" aria-label="检查范围"><option value="">所有检查</option></select>
+        <input type="search" id="search" placeholder="找零件或规则" aria-label="查找零件、规则或问题">
+      </div>
+      <article id="issue" aria-live="polite"></article>
+      <div id="queue" aria-label="其他结果"></div>
+    </section>
+    <section id="compare" hidden>
+      <div id="history"></div>
+      <div id="changes"></div>
+    </section>
+    <section id="assembly" hidden>
+      <div id="moves"></div>
+      <div id="travel" hidden>
+        <label for="path">按声明路径平移 <small>仅示意，未推断旋转或变形</small></label>
+        <input type="range" id="path" min="0" max="100" value="100">
+        <div class="split"><span>起点</span><span>就位</span></div>
+      </div>
+      <div class="stepnav">
+        <button id="prev">← 上一步</button>
+        <button id="next" class="primary">下一步 →</button>
+      </div>
+      <p id="stepnote"></p>
+    </section>
+  </div>
+  <details class="record">
+    <summary>核对版本与制造条件</summary>
+    <dl id="record"></dl>
+  </details>
+</main>

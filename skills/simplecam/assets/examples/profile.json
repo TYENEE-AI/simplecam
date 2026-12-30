@@ -1,0 +1,25 @@
+{
+  "schema": "simplecam.profile/1",
+  "machine": {
+    "model": "P2S",
+    "process": "fdm",
+    "mode": "single",
+    "build_mm": [
+      256,
+      256,
+      256
+    ],
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "inset_mm": 5,
+    "plate": "Textured PEI",
+    "tolerances": {
+      "printed": 0.1,
+      "stock": 0.05,
+      "offset": 0.05,
+      "face": 0.1
+    }
+  },
+  "material": "PETG",
+  "calibrated": false
+}

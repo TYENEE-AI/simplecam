@@ -1,0 +1,96 @@
+{
+  "schema": "simplecam.case/1",
+  "project": "linear_actuator",
+  "revision": "example-1",
+  "intent": "Demonstrate interval refinement on a rigid carriage approaching a stop (mm).",
+  "machine": {
+    "model": "P2S",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "tolerances": {
+      "printed": 0.1,
+      "stock": 0.05,
+      "offset": 0.05
+    }
+  },
+  "parts": [
+    {
+      "id": "carrier",
+      "stock": false,
+      "geometry": "box",
+      "aabb_mm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "material": "X"
+    },
+    {
+      "id": "rail",
+      "stock": true,
+      "geometry": "box",
+      "aabb_mm": [
+        [
+          6.4,
+          0.4,
+          0.2
+        ],
+        [
+          6.9,
+          0.8,
+          0.8
+        ]
+      ]
+    }
+  ],
+  "codesign": {
+    "kinematics": {
+      "motions": [
+        {
+          "id": "reach",
+          "range": [
+            0,
+            5.0
+          ],
+          "samples": 2,
+          "unit": "mm",
+          "joints": [
+            {
+              "id": "feed",
+              "type": "prismatic",
+              "parts": [
+                "carrier"
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "travel": {
+      "refine_levels": 6
+    },
+    "planning": {
+      "base": "rail",
+      "directions": [
+        "+Z"
+      ]
+    },
+    "coupling": {
+      "density_g_cm3": {
+        "X": 1
+      }
+    }
+  }
+}
